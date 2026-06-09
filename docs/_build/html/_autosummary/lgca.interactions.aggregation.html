@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lgca.interactions.aggregation &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/methods.css?v=9926c3b1" />
+    <script src="../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="lgca.interactions.alignment" href="lgca.interactions.alignment.html" />
+    <link rel="prev" title="lgca.interactions" href="lgca.interactions.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="../index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../full_api.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="lgca.html">lgca</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="lgca.html#references">References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.get_lgca.html">lgca.get_lgca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base.html">lgca.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base_extensions.html">lgca.base_extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.cubic_ext.html">lgca.cubic_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_base.html">lgca.ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_interactions.html">lgca.ib_interactions</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="lgca.interactions.html">lgca.interactions</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">lgca.interactions.aggregation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.alignment.html">lgca.interactions.alignment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.birth.html">lgca.interactions.birth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.birthdeath.html">lgca.interactions.birthdeath</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.chemotaxis.html">lgca.interactions.chemotaxis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.contact_guidance.html">lgca.interactions.contact_guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.disarrange.html">lgca.interactions.disarrange</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.ent_prod.html">lgca.interactions.ent_prod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.excitable_medium.html">lgca.interactions.excitable_medium</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.go_or_grow.html">lgca.interactions.go_or_grow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.go_or_rest.html">lgca.interactions.go_or_rest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.nematic.html">lgca.interactions.nematic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.only_propagation.html">lgca.interactions.only_propagation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.p_binom.html">lgca.interactions.p_binom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.persistent_walk.html">lgca.interactions.persistent_walk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.random_walk.html">lgca.interactions.random_walk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.s_binom.html">lgca.interactions.s_binom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.tanh_switch.html">lgca.interactions.tanh_switch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.interactions.wetting.html">lgca.interactions.wetting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_1d.html">lgca.lgca_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_3dmoore.html">lgca.lgca_3dmoore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_cubic.html">lgca.lgca_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_hex.html">lgca.lgca_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_square.html">lgca.lgca_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.list_utils.html">lgca.list_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_1d.html">lgca.ms_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_cubic.html">lgca.ms_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_hex.html">lgca.ms_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_interactions.html">lgca.ms_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_moore.html">lgca.ms_moore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_square.html">lgca.ms_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.multispecies_base.html">lgca.multispecies_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_base.html">lgca.nove_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_base.html">lgca.nove_ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_interactions.html">lgca.nove_ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_interactions.html">lgca.nove_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.plots.html">lgca.plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_ext.html">lgca.square_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_plotting.html">lgca.square_plotting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../full_api.html">API Reference</a><ul>
+  <li><a href="lgca.html">lgca</a><ul>
+  <li><a href="lgca.interactions.html">lgca.interactions</a><ul>
+      <li>Previous: <a href="lgca.interactions.html" title="previous chapter">lgca.interactions</a></li>
+      <li>Next: <a href="lgca.interactions.alignment.html" title="next chapter">lgca.interactions.alignment</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="lgca-interactions-aggregation">
+<h1>lgca.interactions.aggregation<a class="headerlink" href="#lgca-interactions-aggregation" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="lgca.interactions.aggregation">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">aggregation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.interactions.aggregation" title="Link to this definition">¶</a></dt>
+<dd><p>Bias movement towards higher cell density.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Strength of the bias toward higher density regions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

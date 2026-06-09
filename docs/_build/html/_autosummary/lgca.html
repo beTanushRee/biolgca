@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lgca &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/methods.css?v=9926c3b1" />
+    <script src="../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="lgca.get_lgca" href="lgca.get_lgca.html" />
+    <link rel="prev" title="API Reference" href="../full_api.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="../index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../full_api.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">lgca</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#references">References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.get_lgca.html">lgca.get_lgca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base.html">lgca.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base_extensions.html">lgca.base_extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.cubic_ext.html">lgca.cubic_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_base.html">lgca.ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_interactions.html">lgca.ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.interactions.html">lgca.interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_1d.html">lgca.lgca_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_3dmoore.html">lgca.lgca_3dmoore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_cubic.html">lgca.lgca_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_hex.html">lgca.lgca_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_square.html">lgca.lgca_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.list_utils.html">lgca.list_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_1d.html">lgca.ms_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_cubic.html">lgca.ms_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_hex.html">lgca.ms_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_interactions.html">lgca.ms_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_moore.html">lgca.ms_moore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_square.html">lgca.ms_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.multispecies_base.html">lgca.multispecies_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_base.html">lgca.nove_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_base.html">lgca.nove_ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_interactions.html">lgca.nove_ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_interactions.html">lgca.nove_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.plots.html">lgca.plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_ext.html">lgca.square_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_plotting.html">lgca.square_plotting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../full_api.html">API Reference</a><ul>
+      <li>Previous: <a href="../full_api.html" title="previous chapter">API Reference</a></li>
+      <li>Next: <a href="lgca.get_lgca.html" title="next chapter">lgca.get_lgca</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-lgca">
+<span id="lgca"></span><h1>lgca<a class="headerlink" href="#module-lgca" title="Link to this heading">¶</a></h1>
+<p>biolgca is a Python package for simulating different types of lattice-gas
+cellular automata (LGCA) in the biological context. It is under active development.</p>
+<p>It is tightly coupled to the theoretical method presented by Deutsch et al. <a class="reference internal" href="#rc3dc93e61dc9-1" id="id1">[1]</a>.
+The get_lgca function returns an LGCA object of the requested type with the
+given initial conditions. It can simulate for a given number of timesteps and has
+different plotting functions for analysis, depending on the geometry. The
+interaction function can be chosen from built-in ones or defined by the user.
+Currently, classical LGCA and identity-based LGCA with and without volume
+exclusion, respectively, are supported on 1D, 2D square, 2D hexagonal,
+3D cubic and 3D Moore lattices.</p>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="rc3dc93e61dc9-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Deutsch A, Nava-Sedeño JM, Syga S, Hatzikirou H (2021) BIO-LGCA: A cellular
+automaton modelling class for analysing collective cell migration.
+PLoS Comput Biol 17(6): e1009066. <a class="reference external" href="https://doi.org/10.1371/journal.pcbi.1009066">https://doi.org/10.1371/journal.pcbi.1009066</a></p>
+</div>
+</div>
+</section>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.get_lgca.html#lgca.get_lgca" title="lgca.get_lgca"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_lgca</span></code></a>([geometry, ib, ve, n_species])</p></td>
+<td><p>Build an LGCA with the specified geometry and initial conditions.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Modules</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.base.html#module-lgca.base" title="lgca.base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base</span></code></a></p></td>
+<td><p>Abstract base classes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.base_extensions.html#module-lgca.base_extensions" title="lgca.base_extensions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base_extensions</span></code></a></p></td>
+<td><p>Compatibility reexports for base classes moved to dedicated modules.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.cubic_ext.html#module-lgca.cubic_ext" title="lgca.cubic_ext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cubic_ext</span></code></a></p></td>
+<td><p>Extended 3D cubic LGCA models.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.ib_base.html#module-lgca.ib_base" title="lgca.ib_base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ib_base</span></code></a></p></td>
+<td><p>Extensions to the base LGCA classes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.ib_interactions.html#module-lgca.ib_interactions" title="lgca.ib_interactions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ib_interactions</span></code></a></p></td>
+<td><p>Interaction functions and helper functions for identity-based LGCA with volume exclusion.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.interactions.html#module-lgca.interactions" title="lgca.interactions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">interactions</span></code></a></p></td>
+<td><p>Interaction functions and helper functions for classical LGCA with volume exclusion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.lgca_1d.html#module-lgca.lgca_1d" title="lgca.lgca_1d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lgca_1d</span></code></a></p></td>
+<td><p>Classes for one-dimensional LGCA.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.lgca_3dmoore.html#module-lgca.lgca_3dmoore" title="lgca.lgca_3dmoore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lgca_3dmoore</span></code></a></p></td>
+<td><p>3D Moore lattice LGCA implementations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.lgca_cubic.html#module-lgca.lgca_cubic" title="lgca.lgca_cubic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lgca_cubic</span></code></a></p></td>
+<td><p>3D cubic lattice LGCA implementations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.lgca_hex.html#module-lgca.lgca_hex" title="lgca.lgca_hex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lgca_hex</span></code></a></p></td>
+<td><p>Classes for two-dimensional LGCA on a hexagonal arm-share lattice.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.lgca_square.html#module-lgca.lgca_square" title="lgca.lgca_square"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lgca_square</span></code></a></p></td>
+<td><p>Classes for two-dimensional LGCA on a square lattice.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.list_utils.html#module-lgca.list_utils" title="lgca.list_utils"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_utils</span></code></a></p></td>
+<td><p>Helpers for object arrays containing per-channel cell-label lists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.ms_1d.html#module-lgca.ms_1d" title="lgca.ms_1d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ms_1d</span></code></a></p></td>
+<td><p>Multi-species 1D LGCA implementations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.ms_cubic.html#module-lgca.ms_cubic" title="lgca.ms_cubic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ms_cubic</span></code></a></p></td>
+<td><p>Multi-species cubic lattice LGCA implementations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.ms_hex.html#module-lgca.ms_hex" title="lgca.ms_hex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ms_hex</span></code></a></p></td>
+<td><p>Multi-species hexagonal LGCA implementations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.ms_interactions.html#module-lgca.ms_interactions" title="lgca.ms_interactions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ms_interactions</span></code></a></p></td>
+<td><p>Interaction rules for classical multi-species LGCA.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.ms_moore.html#module-lgca.ms_moore" title="lgca.ms_moore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ms_moore</span></code></a></p></td>
+<td><p>Multi-species 3D Moore lattice LGCA implementations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.ms_square.html#module-lgca.ms_square" title="lgca.ms_square"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ms_square</span></code></a></p></td>
+<td><p>Multi-species square lattice LGCA classes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.multispecies_base.html#module-lgca.multispecies_base" title="lgca.multispecies_base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multispecies_base</span></code></a></p></td>
+<td><p>Multi-species LGCA base classes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.nove_base.html#module-lgca.nove_base" title="lgca.nove_base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nove_base</span></code></a></p></td>
+<td><p>Extensions to the base LGCA classes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.nove_ib_base.html#module-lgca.nove_ib_base" title="lgca.nove_ib_base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nove_ib_base</span></code></a></p></td>
+<td><p>Extensions to the base LGCA classes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.nove_ib_interactions.html#module-lgca.nove_ib_interactions" title="lgca.nove_ib_interactions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nove_ib_interactions</span></code></a></p></td>
+<td><p>Interaction functions and helper functions for identity-based LGCA without volume exclusion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.nove_interactions.html#module-lgca.nove_interactions" title="lgca.nove_interactions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nove_interactions</span></code></a></p></td>
+<td><p>Interaction functions and helper functions for LGCA without volume exclusion.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.plots.html#module-lgca.plots" title="lgca.plots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plots</span></code></a></p></td>
+<td><p>Utilities for plotting properties and outputs of all LGCA types.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="lgca.square_ext.html#module-lgca.square_ext" title="lgca.square_ext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">square_ext</span></code></a></p></td>
+<td><p>Extended 2D square LGCA models.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="lgca.square_plotting.html#module-lgca.square_plotting" title="lgca.square_plotting"><code class="xref py py-obj docutils literal notranslate"><span class="pre">square_plotting</span></code></a></p></td>
+<td><p>Plotting utilities for square lattice LGCA.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Factory reference &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/css/methods.css?v=9926c3b1" />
+    <script src="_static/documentation_options.js?v=2709fde1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Lattice geometries" href="lattice_geometries.html" />
+    <link rel="prev" title="Types of LGCA" href="lgca_types.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html">
+              <img class="logo" src="_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="user_guide.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="lgca_types.html">Types of LGCA</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Factory reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-class-matrix">Model class matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#common-keyword-arguments">Common keyword arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#placeholders">Placeholders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_geometries.html">Lattice geometries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactions_summary.html">Built-in interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="planned_topics.html">Planned documentation topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="full_api.html">API Reference</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="user_guide.html">User Guide</a><ul>
+      <li>Previous: <a href="lgca_types.html" title="previous chapter">Types of LGCA</a></li>
+      <li>Next: <a href="lattice_geometries.html" title="next chapter">Lattice geometries</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="factory-reference">
+<h1>Factory reference<a class="headerlink" href="#factory-reference" title="Link to this heading">¶</a></h1>
+<p>The package entry point is <a class="reference internal" href="_autosummary/lgca.get_lgca.html#lgca.get_lgca" title="lgca.get_lgca"><code class="xref py py-func docutils literal notranslate"><span class="pre">lgca.get_lgca()</span></code></a>. It chooses the concrete
+simulator class from four main switches:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">geometry</span></code></dt><dd><p>Lattice geometry. Supported values and aliases are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;1d&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;square&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;sq&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rect&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rectangular&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;hex&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hx&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hexagonal&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;cubic&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cb&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;moore&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;moore3d&quot;</span></code></p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ib</span></code></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, use identity-based particles with individual labels and
+properties. Identity-based multi-species classes are not implemented.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ve</span></code></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, enforce volume exclusion: at most one particle can occupy each
+channel. If <code class="docutils literal notranslate"><span class="pre">False</span></code>, channels may contain multiple particles or particle
+IDs depending on the LGCA family.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">n_species</span></code></dt><dd><p>Number of species. Values greater than one select the multi-species class
+family. Multi-species classes are currently classical, not identity-based.</p>
+</dd>
+</dl>
+<section id="model-class-matrix">
+<h2>Model class matrix<a class="headerlink" href="#model-class-matrix" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>1D</p></th>
+<th class="head"><p>Square</p></th>
+<th class="head"><p>Hexagonal</p></th>
+<th class="head"><p>Cubic</p></th>
+<th class="head"><p>Moore</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Classical, volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LGCA_1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LGCA_Square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LGCA_Hex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LGCA_Cubic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LGCA_3dMoore</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Identity-based, volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IBLGCA_1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IBLGCA_Square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IBLGCA_Hex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IBLGCA_Cubic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IBLGCA_Moore</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Classical, no volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_LGCA_1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_LGCA_Square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_LGCA_Hex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_LGCA_Cubic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_LGCA_Moore</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Identity-based, no volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_IBLGCA_1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_IBLGCA_Square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_IBLGCA_Hex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_IBLGCA_Cubic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoVE_IBLGCA_Moore</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Multi-species, volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_Square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_Hex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_Cubic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_Moore</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Multi-species, no volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_NoVE_1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_NoVE_Square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_NoVE_Hex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_NoVE_Cubic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MSLGCA_NoVE_Moore</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="common-keyword-arguments">
+<h2>Common keyword arguments<a class="headerlink" href="#common-keyword-arguments" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">dims</span></code></dt><dd><p>Lattice dimensions. An integer expands to equal dimensions for square,
+hexagonal, cubic and Moore geometries. A tuple is interpreted by geometry.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nodes</span></code></dt><dd><p>Custom initial lattice state. If supplied, it overrides <code class="docutils literal notranslate"><span class="pre">dims</span></code>,
+<code class="docutils literal notranslate"><span class="pre">density</span></code> and inferred <code class="docutils literal notranslate"><span class="pre">restchannels</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">density</span></code></dt><dd><p>Initial random density used when <code class="docutils literal notranslate"><span class="pre">nodes</span></code> is not supplied.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">restchannels</span></code></dt><dd><p>Number of resting channels in addition to velocity channels. Some
+interactions require rest channels; some NoVE interactions require none.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">interaction</span></code></dt><dd><p>Name of a built-in interaction or a callable assigned after construction.
+Built-in options depend on the selected class family.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">bc</span></code></dt><dd><p>Boundary condition. Geometry-specific classes implement periodic,
+reflecting and absorbing variants where available.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">seed</span></code></dt><dd><p>Seed passed to the simulator’s NumPy random generator for deterministic
+simulations.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lgca</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_lgca</span>
+
+<span class="n">classical</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s2">&quot;hex&quot;</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;alignment&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">identity</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span> <span class="n">ib</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;birth&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">nove</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s2">&quot;square&quot;</span><span class="p">,</span> <span class="n">ve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">restchannels</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;dd_alignment&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">multispecies</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s2">&quot;square&quot;</span><span class="p">,</span> <span class="n">n_species</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">restchannels</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                        <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;excitable_medium_ms&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="placeholders">
+<h2>Placeholders<a class="headerlink" href="#placeholders" title="Link to this heading">¶</a></h2>
+<p>Detailed shape diagrams for custom <code class="docutils literal notranslate"><span class="pre">nodes</span></code> arrays and boundary-condition
+tables are still missing. The current authoritative reference is the class API
+documentation and the geometry-specific <code class="docutils literal notranslate"><span class="pre">set_dims</span></code> implementations.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

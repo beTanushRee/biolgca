@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lgca.nove_ib_base.NoVE_IBLGCA_base &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/methods.css?v=9926c3b1" />
+    <script src="../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="lgca.nove_ib_interactions" href="lgca.nove_ib_interactions.html" />
+    <link rel="prev" title="lgca.nove_ib_base" href="lgca.nove_ib_base.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="../index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../full_api.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="lgca.html">lgca</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="lgca.html#references">References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.get_lgca.html">lgca.get_lgca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base.html">lgca.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base_extensions.html">lgca.base_extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.cubic_ext.html">lgca.cubic_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_base.html">lgca.ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_interactions.html">lgca.ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.interactions.html">lgca.interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_1d.html">lgca.lgca_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_3dmoore.html">lgca.lgca_3dmoore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_cubic.html">lgca.lgca_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_hex.html">lgca.lgca_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_square.html">lgca.lgca_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.list_utils.html">lgca.list_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_1d.html">lgca.ms_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_cubic.html">lgca.ms_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_hex.html">lgca.ms_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_interactions.html">lgca.ms_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_moore.html">lgca.ms_moore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_square.html">lgca.ms_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.multispecies_base.html">lgca.multispecies_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_base.html">lgca.nove_base</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="lgca.nove_ib_base.html">lgca.nove_ib_base</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">lgca.nove_ib_base.NoVE_IBLGCA_base</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_interactions.html">lgca.nove_ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_interactions.html">lgca.nove_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.plots.html">lgca.plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_ext.html">lgca.square_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_plotting.html">lgca.square_plotting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../full_api.html">API Reference</a><ul>
+  <li><a href="lgca.html">lgca</a><ul>
+  <li><a href="lgca.nove_ib_base.html">lgca.nove_ib_base</a><ul>
+      <li>Previous: <a href="lgca.nove_ib_base.html" title="previous chapter">lgca.nove_ib_base</a></li>
+      <li>Next: <a href="lgca.nove_ib_interactions.html" title="next chapter">lgca.nove_ib_interactions</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="lgca-nove-ib-base-nove-iblgca-base">
+<h1>lgca.nove_ib_base.NoVE_IBLGCA_base<a class="headerlink" href="#lgca-nove-ib-base-nove-iblgca-base" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_base.</span></span><span class="sig-name descname"><span class="pre">NoVE_IBLGCA_base</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restchannels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'periodic'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propagation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="lgca.nove_base.NoVE_LGCA_base.html#lgca.nove_base.NoVE_LGCA_base" title="lgca.nove_base.NoVE_LGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">NoVE_LGCA_base</span></code></a>, <a class="reference internal" href="lgca.ib_base.IBLGCA_base.html#lgca.ib_base.IBLGCA_base" title="lgca.ib_base.IBLGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">IBLGCA_base</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Base class for identity-based LGCA without volume exclusion.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.add_family">
+<span class="sig-name descname"><span class="pre">add_family</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ancestor_fam</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.add_family" title="Link to this definition">¶</a></dt>
+<dd><p>Create a new family and register it in the family tree.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>ancestor_fam</strong><span class="classifier">int</span></dt><dd><p>Family that the new one descends from.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Please do not call this unless you are writing an interaction function that deals with mutations.</strong></p>
+<p>It accesses <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.maxfamily</span></code> and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.family_props</span></code> which do not exist if
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.init_families()</span></code> has not been called in the LGCA initialization.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.apply_abc">
+<span class="sig-name descname"><span class="pre">apply_abc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.apply_abc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply absorbing boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.apply_inflowbc">
+<span class="sig-name descname"><span class="pre">apply_inflowbc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.apply_inflowbc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply inflow boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.apply_pbc">
+<span class="sig-name descname"><span class="pre">apply_pbc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.apply_pbc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply periodic boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.apply_rbc">
+<span class="sig-name descname"><span class="pre">apply_rbc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.apply_rbc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply reflecting boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.c">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">c</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.c" title="Link to this definition">¶</a></dt>
+<dd><p>(Class attribute.) Array of the velocity channel vectors. Dimensions: <code class="docutils literal notranslate"><span class="pre">(dims,</span> <span class="pre">lgca.velocitychannels)</span></code>,
+where dims is 1 or 2 depending on the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_entropy">
+<span class="sig-name descname"><span class="pre">calc_entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_entropy" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate entropy of the lattice.
+:type base: 
+:param base: base of the logarithm, defaults to 2
+:return: entropy according to information theory as scalar</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_family_generations">
+<span class="sig-name descname"><span class="pre">calc_family_generations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_family_generations" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate which generation each family belongs to, i.e. how many mutations have occurred. The list is
+returned and stored in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.family_props['generation']</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>list</dt><dd><p>Family generations indexed by family ID, helper root family = generation 0, families at the beginning of the
+simulation = generation 1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_family_pop_alive">
+<span class="sig-name descname"><span class="pre">calc_family_pop_alive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_family_pop_alive" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate how many cells of each family are alive.
+:returns: np.ndarray fam_pop_array - array of family population counts indexed by family ID</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_flux">
+<span class="sig-name descname"><span class="pre">calc_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_flux" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the flux vector for all lattice sites in <cite>nodes</cite>.</p>
+<p>The elements of the flux vectors are computed as the dot product between the LGCA’s neighborhood vectors and
+the velocity channel configuration in <cite>nodes</cite>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>nodes</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Lattice configuration to compute the flux for. Must have more than or the same number of
+dimensions as <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code> and <code class="docutils literal notranslate"><span class="pre">nodes.shape[-1]</span> <span class="pre">&gt;=</span> <span class="pre">self.velocitychannels</span></code>.
+Is typically <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Array of flux vectors at each lattice site. Dimensions: <code class="docutils literal notranslate"><span class="pre">nodes.shape[:-1]</span> <span class="pre">+</span> <span class="pre">(len(self.c),)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_generation_pop">
+<span class="sig-name descname"><span class="pre">calc_generation_pop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_generation_pop" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the current population per family generation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><cite>numpy.ndarray</cite></dt><dd><p>Cell numbers per generation, indexed by generation (helper root family is generation 0, families present at
+initialization are generation 1).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_generation_pop_t">
+<span class="sig-name descname"><span class="pre">calc_generation_pop_t</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_generation_pop_t" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the population per family generation at each simulation step. Requires a previous
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.timeevo()</span></code> with <code class="docutils literal notranslate"><span class="pre">recordfampop=True</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Cell numbers per generation at each timestep (helper root family is generation 0, families present at
+initialization are generation 1). Dimensions: <code class="docutils literal notranslate"><span class="pre">(timesteps+1,</span> <span class="pre">generations+1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_init_families_pop">
+<span class="sig-name descname"><span class="pre">calc_init_families_pop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_init_families_pop" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the current population per family that was initialised in the beginning of the simulation
+(“initial ancestor”) and its descendants.</p>
+<dl class="field-list">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>init_families_pop</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Population per initial family.</p>
+</dd>
+<dt><strong>init_ancestor_IDs</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Initial family ID corresponding to each position in init_families_pop.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_init_families_pop_t">
+<span class="sig-name descname"><span class="pre">calc_init_families_pop_t</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_init_families_pop_t" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the current population per family that was initialised in the beginning of the simulation
+(“initial ancestor”) and its descendants at each simulation step. Requires a previous
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.timeevo()</span></code> with <code class="docutils literal notranslate"><span class="pre">recordfampop=True</span></code>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>init_families_pop</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Population per initial family at each timestep, dimensions: <code class="docutils literal notranslate"><span class="pre">(timesteps+1,</span> <span class="pre">num_init_families+1)</span></code>.</p>
+</dd>
+<dt><strong>init_ancestor_IDs</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Family ID corresponding to each position on the family dimension in <cite>init_families_pop</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_mean_alignment">
+<span class="sig-name descname"><span class="pre">calc_mean_alignment</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_mean_alignment" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the mean alignment measure.
+The mean alignment is a measure for local alignment of particle orientation in the lattice.
+It is calculated as the agreement in direction between the ﬂux of a lattice site and the ﬂux of the director
+field
+summed up and normalized over all lattice sites.
+.. note:: This is buggy!
+:return: Local alignment parameter: ranging from -1 (antiparallel alignment) through 0 (no alignment)
+to 1 (parallel alignment)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_normalized_entropy">
+<span class="sig-name descname"><span class="pre">calc_normalized_entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_normalized_entropy" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate entropy of the lattice normalized to maximal possible entropy.
+:type base: 
+:param base: base of the logarithm, defaults to 2
+:return: normalized entropy as scalar</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_permutations">
+<span class="sig-name descname"><span class="pre">calc_permutations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_permutations" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize lazy computation structures for permutations.
+Only compute permutations when actually needed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_polar_alignment_parameter">
+<span class="sig-name descname"><span class="pre">calc_polar_alignment_parameter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_polar_alignment_parameter" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the polar alignment parameter.
+The polar alignment parameter is a measure for global agreement of particle orientation in the lattice.
+It is calculated as the magnitude of the sum of the velocities of all particles normalized by the number
+of particles.
+:return: Polar alignment parameter of the lattice from 0 (no alignment) to 1 (complete alignment)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_prop_mean">
+<span class="sig-name descname"><span class="pre">calc_prop_mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_prop_mean" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the mean value of a property “propname” on every node, given the node configuration “nodes” and
+the properties “props”</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.calc_prop_mean_spatiotemp">
+<span class="sig-name descname"><span class="pre">calc_prop_mean_spatiotemp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes_t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.calc_prop_mean_spatiotemp" title="Link to this definition">¶</a></dt>
+<dd><p>Given the lgca states nodes_t, calculate the mean of individual cell properties at each node for each time point.
+:type nodes_t: 
+:param nodes_t: Recorded node states. If omitted, use recorded state of latest timeevo.
+:type props: 
+:param props: dictionary of individual cell properties. If omitted, props dictionary of current instance is used
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.convert_bool_to_ib">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">convert_bool_to_ib</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.convert_bool_to_ib" title="Link to this definition">¶</a></dt>
+<dd><p>Convert the booleans in the lattice configuration of a classical LGCA with volume
+exclusion into unique particle identifiers.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>conf</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Lattice configuration for a classical LGCA with volume exclusion.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Node configuration of <cite>conf</cite> converted to an identity-based LGCA. Dimensions: <code class="docutils literal notranslate"><span class="pre">conf.shape</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.convert_int_to_ib">
+<span class="sig-name descname"><span class="pre">convert_int_to_ib</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">occ</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.convert_int_to_ib" title="Link to this definition">¶</a></dt>
+<dd><p>Convert an array of integers representing the occupation numbers of an lgca to an array consisting of lists of
+individual cell labels, starting at 0. The length of each list corresponds to the entry in ‘occ’.
+:type occ: 
+:param occ: array of occupation numbers. must match the lgca dimensions
+:return: array, where each entry is a list of individual cell labels.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.filter_family_population_t">
+<span class="sig-name descname"><span class="pre">filter_family_population_t</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fam_pop_t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.filter_family_population_t" title="Link to this definition">¶</a></dt>
+<dd><p>Mask out families from <cite>fam_pop_t</cite> that never exceeded the given population threshold.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>fam_pop_t</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>, default=``self.fam_pop_t``</span></dt><dd><p>Each family’s population size over time, dimensions: <code class="docutils literal notranslate"><span class="pre">(timesteps</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">num_families</span> <span class="pre">+</span> <span class="pre">1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p><cite>fam_pop_t</cite> with all population values for too small families set to 0, dimensions: <code class="docutils literal notranslate"><span class="pre">(timesteps</span> <span class="pre">+</span> <span class="pre">1,</span>
+<span class="pre">num_families</span> <span class="pre">+</span> <span class="pre">1)</span></code>. Original <cite>fam_pop_t</cite> if both cutoff parameters are None.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.get_flux_permutations">
+<span class="sig-name descname"><span class="pre">get_flux_permutations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_particles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.get_flux_permutations" title="Link to this definition">¶</a></dt>
+<dd><p>Get flux permutations for <code class="docutils literal notranslate"><span class="pre">n_particles</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.get_permutations">
+<span class="sig-name descname"><span class="pre">get_permutations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_particles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.get_permutations" title="Link to this definition">¶</a></dt>
+<dd><p>Get permutations for <code class="docutils literal notranslate"><span class="pre">n_particles</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>n_particles</strong><span class="classifier">int</span></dt><dd><p>Number of occupied channels.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy.ndarray</dt><dd><p>Array of permutations for <code class="docutils literal notranslate"><span class="pre">n_particles</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.get_prop">
+<span class="sig-name descname"><span class="pre">get_prop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.get_prop" title="Link to this definition">¶</a></dt>
+<dd><p>Return array of property “propname” on every node, given the lattice configuration “nodes” and the property
+dictionary “props”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.gradient">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qty</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the gradient of qty along all axes.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>qty</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Quantity to take the gradient of. Needs to have the same number of dimensions as <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">qty.shape</span> <span class="pre">==</span> <span class="pre">self.nodes.shape[:-1]</span></code> the result can be indexed with the LGCA coordinates (see example).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Computed gradient. Dimensions: <code class="docutils literal notranslate"><span class="pre">qty.shape</span> <span class="pre">+</span> <span class="pre">(len(self.c),)</span></code>. If <code class="docutils literal notranslate"><span class="pre">self</span></code> and <code class="docutils literal notranslate"><span class="pre">qty</span></code> are 2D arrays,
+<code class="docutils literal notranslate"><span class="pre">gradient(qty)[...,0]</span></code> is the gradient in x direction and <code class="docutils literal notranslate"><span class="pre">gradient(qty)[...,1]</span></code> the gradient in
+y direction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The gradient is calculated using <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.gradient()</span></code> with stepwidth h=0.5
+(s.t. no normalization takes place).
+It is computed as the central finite difference with equidistant support points and supports one-sided
+differences at the boundaries.</p>
+<p>In most cases this yields the simple difference between the two closest array elements in the given direction.
+For example, the gradient at position 1 of <code class="docutils literal notranslate"><span class="pre">np.array([1,</span> <span class="pre">2,</span> <span class="pre">4])</span></code> would be (4 - 1)/(2 * 0.5) = 3.</p>
+<p class="rubric">Examples</p>
+<p>If the input quantity has the same x (and y) dimensions as the LGCA’s nodes, the gradient at each node
+position can be accessed the same way as the node itself.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">lgca</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_lgca</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># define a square LGCA to illustrate dimensions</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s1">&#39;square&#39;</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (xdim, ydim, number of channels)</span>
+<span class="go">(4, 5, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_qty</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>                   <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>                   <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>                   <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_qty</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (xdim, ydim)</span>
+<span class="go">(4, 5)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grad</span> <span class="o">=</span> <span class="n">lgca</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">my_qty</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grad</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (xdim, ydim, number of dimensions)</span>
+<span class="go">(4, 5, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># address like internal LGCA fields: first dimension is x (printed vertically),</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># second dimension is y (printed horizontally), this can be a bit confusing</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">coord</span> <span class="ow">in</span> <span class="n">lgca</span><span class="o">.</span><span class="n">coord_pairs</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">grad</span><span class="p">[</span><span class="n">coord</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">2</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gradient at index&quot;</span><span class="p">,</span> <span class="n">coord</span><span class="p">,</span> <span class="s2">&quot;is &quot;</span><span class="p">,</span> <span class="n">grad</span><span class="p">[</span><span class="n">coord</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Configuration at index &quot;</span><span class="p">,</span> <span class="n">coord</span><span class="p">,</span> <span class="s2">&quot; is &quot;</span><span class="p">,</span> <span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">coord</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>              <span class="s2">&quot;, with cell density &quot;</span><span class="p">,</span> <span class="n">lgca</span><span class="o">.</span><span class="n">cell_density</span><span class="p">[</span><span class="n">coord</span><span class="p">])</span>
+<span class="go">Gradient at index (1, 3) is  [3. 0.]</span>
+<span class="go">Configuration at index  (1, 3)  is  [False False False  True] , with cell density  1</span>
+</pre></div>
+</div>
+<p>The first element of the gradient holds the gradient in x direction, the second element the gradient in
+y direction. Note that <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3)</span></code> is the index corresponding to a logical non-border coordinate <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">2)</span></code>
+if the interaction radius is 1. This is relevant for defining a custom field qty: Only the field values at
+non-border indices will be “felt” by the particles in the LGCA if the interaction is defined accordingly,
+but border nodes can be used to specify the field’s boundary conditions.</p>
+<p>The gradient in x direction is 3 = (3 - 0)/1. In y direction it is 0 = (1 - 1)/1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.init_coords">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_coords</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_coords" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize LGCA coordinates. These are used to index the lattice nodes. In the implementation,
+set <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nonborder</span></code>, <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.xcoords</span></code>, <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.ycoords</span></code>,
+and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.coord_pairs</span></code> to meaningful and consistent values.</p>
+<p>Must match what is done in <a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.set_dims" title="lgca.nove_ib_base.NoVE_IBLGCA_base.set_dims"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_dims()</span></code></a> and <a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_nodes" title="lgca.nove_ib_base.NoVE_IBLGCA_base.init_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init_nodes()</span></code></a>.
+For the attribute types see <a class="reference internal" href="lgca.base.LGCA_base.html#lgca.base.LGCA_base" title="lgca.base.LGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">lgca.base.LGCA_base</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.init_families">
+<span class="sig-name descname"><span class="pre">init_families</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'homogeneous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mutation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_families" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize structures to track inheritance between cells and/or cell families.</p>
+<p>Initializes the <code class="docutils literal notranslate"><span class="pre">'family'</span></code> property in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.props</span></code> and, if needed, the counter
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.maxfamily</span></code> and the dictionary <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.family_props</span></code>. The <code class="docutils literal notranslate"><span class="pre">'ancestor'</span></code> and
+<code class="docutils literal notranslate"><span class="pre">'descendants'</span></code> properties in the latter can be used to reconstruct a family tree.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>mutation</strong><span class="classifier">bool, default=True</span></dt><dd><p>If true, mutation can occur so that offspring can have different properties and found its own family.
+The additional dictionary <code class="docutils literal notranslate"><span class="pre">self.family_props</span></code> and the counter <code class="docutils literal notranslate"><span class="pre">self.maxfamily</span></code> keep track of this.
+If false, the number of families is not supposed to increase during the simulation so that
+<code class="docutils literal notranslate"><span class="pre">self.family_props</span></code> and <code class="docutils literal notranslate"><span class="pre">self.maxfamily</span></code> are not needed.</p>
+</dd>
+<dt><strong>type</strong><span class="classifier">{‘homogeneous’, ‘heterogeneous’}, default=’homogeneous’</span></dt><dd><p>Family composition for the initial population. If homogeneous, all initial cells belong to the same family
+and have the same properties. If heterogeneous, each initial cell founds its own family and can have
+individual properties that it passes on to its offspring.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.add_family" title="lgca.nove_ib_base.NoVE_IBLGCA_base.add_family"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_family</span></code></a></dt><dd><p>Add a family to the family tree after a mutation has occurred.</p>
+</dd>
+<dt><a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.muller_plot" title="lgca.nove_ib_base.NoVE_IBLGCA_base.muller_plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">muller_plot</span></code></a></dt><dd><p>Draw a Muller plot for a simulation timecourse.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.init_nodes">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_nodes" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize LGCA lattice configuration. Create the lattice and then assign particles to
+channels in the nodes. In the implementation, set <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>.</p>
+<p>Must match what is done in <a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.set_dims" title="lgca.nove_ib_base.NoVE_IBLGCA_base.set_dims"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_dims()</span></code></a> and <a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_coords" title="lgca.nove_ib_base.NoVE_IBLGCA_base.init_coords"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init_coords()</span></code></a>.
+For arguments and attribute types see <a class="reference internal" href="lgca.base.LGCA_base.html#lgca.base.LGCA_base" title="lgca.base.LGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">lgca.base.LGCA_base</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.list_families_alive">
+<span class="sig-name descname"><span class="pre">list_families_alive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.list_families_alive" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate which families are alive.
+:returns: np.ndarray - array of family IDs in ascending order</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.muller_plot">
+<span class="sig-name descname"><span class="pre">muller_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_start_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_slice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.muller_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Draw a Muller plot from the LGCA simulation data (runtime, family tree, recorded family populations).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>prop</strong><span class="classifier">hashable type, key of the dictionary self.family_props</span></dt><dd><p>Colour the area for each family according to this family property. If None, colour area according to family
+identity.</p>
+</dd>
+<dt><strong>t_slice</strong><span class="classifier">slice</span></dt><dd><p>Which parts of the simulation time to consider for the plot.</p>
+</dd>
+<dt><strong>t_start_index</strong><span class="classifier">int</span></dt><dd><p>First number to appear on the x axis (time).</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Keyword arguments to further style the plot drawn by <a class="reference internal" href="lgca.plots.muller_plot.html#lgca.plots.muller_plot" title="lgca.plots.muller_plot"><code class="xref py py-func docutils literal notranslate"><span class="pre">lgca.plots.muller_plot()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>fig</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></span></dt><dd><p>Matplotlib figure handle.</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></span></dt><dd><p>Muller plot axis handle.</p>
+</dd>
+<dt>ret</dt><dd><p>Handle of legend, handle of colourbar or None. The separate colourbar axis handle can be retrieved as
+<code class="docutils literal notranslate"><span class="pre">ret.ax</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_alive">
+<span class="sig-name descname"><span class="pre">num_families_alive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_alive" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate how many families are alive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>int</dt><dd><p>Number of families alive.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_alive_t">
+<span class="sig-name descname"><span class="pre">num_families_alive_t</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_alive_t" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate how many families have been alive at each simulation step. Requires a previous
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.timeevo()</span></code> with <code class="docutils literal notranslate"><span class="pre">recordfampop=True</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Number of families at each timestep, dimensions: <code class="docutils literal notranslate"><span class="pre">timesteps+1</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_total">
+<span class="sig-name descname"><span class="pre">num_families_total</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_total" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate how many families there are in total, including extinct ones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>int</dt><dd><p>Number of families.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_total_t">
+<span class="sig-name descname"><span class="pre">num_families_total_t</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.num_families_total_t" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate how many families there are in total at each timestep, including extinct ones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Number of families at each timestep, dimensions: <code class="docutils literal notranslate"><span class="pre">timesteps+1</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.plot_prop_2dhist">
+<span class="sig-name descname"><span class="pre">plot_prop_2dhist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.plot_prop_2dhist" title="Link to this definition">¶</a></dt>
+<dd><p>Plot a 2d-histogram of two cell properties given by ‘propnames’ of all cells in ‘nodes’. By default, the current
+lgca state is used and the first two properties are shown.
+:type nodes: 
+:param nodes:
+:type props: 
+:param props:
+:type propnames: 
+:param propnames:
+:type figindex: 
+:param figindex:
+:type figsize: 
+:param figsize:
+:type kwargs: 
+:param kwargs:
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.plot_prop_hist">
+<span class="sig-name descname"><span class="pre">plot_prop_hist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.plot_prop_hist" title="Link to this definition">¶</a></dt>
+<dd><p>Plot histogram of cell property ‘propname’ of cells in ‘nodes’. Per default, the current lgca state and the
+first property is shown.
+:type nodes: 
+:param nodes:
+:type props: 
+:param props:
+:type propname: 
+:param propname:
+:type figindex: 
+:param figindex:
+:type figsize: 
+:param figsize:
+:type kwargs: 
+:param kwargs:
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.plot_prop_timecourse">
+<span class="sig-name descname"><span class="pre">plot_prop_timecourse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes_t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.plot_prop_timecourse" title="Link to this definition">¶</a></dt>
+<dd><p>Plot the time evolution of the cell property ‘propname’
+:type nodes_t: 
+:param nodes_t:
+:type props: 
+:param props:
+:type propname: 
+:param propname:
+:type figindex: 
+:param figindex:
+:type figsize: 
+:param figsize:
+:type kwargs: 
+:param kwargs: keyword arguments for the matplotlib.plot command
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.print_interactions">
+<span class="sig-name descname"><span class="pre">print_interactions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.print_interactions" title="Link to this definition">¶</a></dt>
+<dd><p>Print the list of pre-implemented interactions for this LGCA type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.print_nodes">
+<span class="sig-name descname"><span class="pre">print_nodes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.print_nodes" title="Link to this definition">¶</a></dt>
+<dd><p>Print the full lattice configuration as integers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.propagate_ancestor_to_descendants">
+<span class="sig-name descname"><span class="pre">propagate_ancestor_to_descendants</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.propagate_ancestor_to_descendants" title="Link to this definition">¶</a></dt>
+<dd><p>Traverse family tree to find the families that were initialised in the beginning of the simulation
+(“initial ancestors”) and which families descend from them, including the 2nd, 3rd, … generations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>list</dt><dd><p>Initial ancestors indexed by family ID. The helper root family and initial ancestors have 0, all others
+their ancestor’s family ID.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.propagate_family_prop_to_cells">
+<span class="sig-name descname"><span class="pre">propagate_family_prop_to_cells</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prop</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.propagate_family_prop_to_cells" title="Link to this definition">¶</a></dt>
+<dd><p>Propagate a family property down to all cells that belong to the family. Uses contents of
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.family_props[prop]</span></code> to create a new cell property <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.props[prop]</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>prop</strong><span class="classifier">str</span></dt><dd><p>Key of the family property in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.family_props[prop]</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.propagate_pop_to_parents">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">propagate_pop_to_parents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pop_t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ancestor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.propagate_pop_to_parents" title="Link to this definition">¶</a></dt>
+<dd><p>Propagate family population in <cite>pop_t</cite> to all ancestors recorded in <cite>ancestor</cite>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>pop_t</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Population of each family for all timesteps, dimensions: <code class="docutils literal notranslate"><span class="pre">(timesteps,</span> <span class="pre">num_families)</span></code>.</p>
+</dd>
+<dt><strong>ancestor</strong><span class="classifier">list</span></dt><dd><p>Record of each family’s parent (initially existing families have 0), length: <code class="docutils literal notranslate"><span class="pre">num_families</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cum_pop_t</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Family populations over time summed up to all ancestors recursively, cum_pop_t[:, 0] holds total
+population over time.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.muller_plot" title="lgca.nove_ib_base.NoVE_IBLGCA_base.muller_plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">muller_plot</span></code></a></dt><dd><p>Draw a Muller plot for a simulation timecourse.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.propagation">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">propagation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.propagation" title="Link to this definition">¶</a></dt>
+<dd><p>Perform the transport step of the LGCA: Move particles through the lattice according to their velocity.</p>
+<p>Propagate the particles by updating <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, respecting the geometry.
+Boundary conditions are enforced later by <code class="xref py py-meth docutils literal notranslate"><span class="pre">apply_boundaries()</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.random_reset">
+<span class="sig-name descname"><span class="pre">random_reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.random_reset" title="Link to this definition">¶</a></dt>
+<dd><p>Populate the lattice from a Poisson distribution with mean <code class="docutils literal notranslate"><span class="pre">density</span></code> per node.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.set_bc">
+<span class="sig-name descname"><span class="pre">set_bc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.set_bc" title="Link to this definition">¶</a></dt>
+<dd><p>Set the boundary conditions.</p>
+<p>Selects a method which is called every timestep to enforce boundary conditions.
+The methods to select from are implemented in the derived classes. The chosen one is assigned to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.apply_boundaries()</span></code>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>bc</strong><span class="classifier">{‘absorbing’, ‘reflecting’, ‘periodic’, ‘inflow’}</span></dt><dd><p>Boundary conditions. Not all bc are supported in all geometries (yet).</p>
+<p>Aliases: absorbing: <code class="docutils literal notranslate"><span class="pre">'absorb',</span> <span class="pre">'abs',</span> <span class="pre">'abc'</span></code>; reflecting: <code class="docutils literal notranslate"><span class="pre">'reflect',</span> <span class="pre">'refl',</span> <span class="pre">'rbc'</span></code>;
+periodic: <code class="docutils literal notranslate"><span class="pre">'pbc'</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.set_dims">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">set_dims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restchannels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.set_dims" title="Link to this definition">¶</a></dt>
+<dd><p>Set LGCA dimensions. In the implementation, set <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.K</span></code>, <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.restchannels</span></code>
+and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.dims</span></code> to meaningful and consistent values.</p>
+<p>Must match what is done in <a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_coords" title="lgca.nove_ib_base.NoVE_IBLGCA_base.init_coords"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init_coords()</span></code></a> and <a class="reference internal" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.init_nodes" title="lgca.nove_ib_base.NoVE_IBLGCA_base.init_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init_nodes()</span></code></a>.
+For arguments and attribute types see <a class="reference internal" href="lgca.base.LGCA_base.html#lgca.base.LGCA_base" title="lgca.base.LGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">lgca.base.LGCA_base</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.set_interaction">
+<span class="sig-name descname"><span class="pre">set_interaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.set_interaction" title="Link to this definition">¶</a></dt>
+<dd><p>Set the interaction rule and respective needed parameters.</p>
+<p>Set <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction</span></code> and possibly add entries in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction_params</span></code> and
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.props</span></code>.
+If inheritance is involved, initialize <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.family_props</span></code> and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.maxfamily</span></code>.
+Do not use this to specify a custom interaction. In order to do this (as of now), <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction</span></code>
+and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction_params</span></code> must be manipulated directly from an external script.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>kwargs[‘interaction’]</strong><span class="classifier">str, default=’random_walk’</span></dt><dd><p>Name of the predefined interaction in <a class="reference internal" href="lgca.interactions.html#module-lgca.interactions" title="lgca.interactions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lgca.interactions</span></code></a>.</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Interaction parameters.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.set_r_int">
+<span class="sig-name descname"><span class="pre">set_r_int</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.set_r_int" title="Link to this definition">¶</a></dt>
+<dd><p>Change the interaction radius. Update shadow border nodes accordingly.</p>
+<p>This has effects on <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, the coordinates and the computed fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>r</strong><span class="classifier">int</span></dt><dd><p>New interaction radius.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.timeevo">
+<span class="sig-name descname"><span class="pre">timeevo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timesteps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recordN</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorddens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recordchanneldens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showprogress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recordfampop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.timeevo" title="Link to this definition">¶</a></dt>
+<dd><p>Perform a simulation of the LGCA for <cite>timesteps</cite> timesteps.</p>
+<p>Different quantities can be recorded during the simulation, e.g. the total number of particles at each
+timestep. They are stored in LGCA attributes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>timesteps</strong><span class="classifier">int, default=100</span></dt><dd><p>How long the simulation should be performed.</p>
+</dd>
+<dt><strong>record</strong><span class="classifier">bool, default=False</span></dt><dd><p>Record the full lattice configuration for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes_t</span></code>.</p>
+</dd>
+<dt><strong>recorddens</strong><span class="classifier">bool, default=True</span></dt><dd><p>Record the number of particles at each lattice site for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.dens_t</span></code>.</p>
+</dd>
+<dt><strong>recordfampop</strong><span class="classifier">bool, default=False</span></dt><dd><p>Record the population of all families for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.fam_pop_t</span></code>.</p>
+</dd>
+<dt><strong>recordN</strong><span class="classifier">bool, default=False</span></dt><dd><p>Record the total number of particles in the lattice for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.n_t</span></code>.</p>
+</dd>
+<dt><strong>showprogress</strong><span class="classifier">bool, default=True</span></dt><dd><p>Show a simple progress bar with a percentage of performed timesteps in the standard output.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.timestep">
+<span class="sig-name descname"><span class="pre">timestep</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.timestep" title="Link to this definition">¶</a></dt>
+<dd><p>Update the state of the LGCA from time k to k+1. Includes the interaction and propagation steps.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.total_population">
+<span class="sig-name descname"><span class="pre">total_population</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.total_population" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the amount of particles in the lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>int</dt><dd><p>Total population size.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.total_population_t">
+<span class="sig-name descname"><span class="pre">total_population_t</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cutoff_abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_rel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.total_population_t" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the total population of cells at each simulation step. Requires a previous
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.timeevo()</span></code> with <code class="docutils literal notranslate"><span class="pre">recordfampop=True</span></code> due to the filtering option.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>cutoff_abs</strong><span class="classifier">int</span></dt><dd><p>Exclude families that never exceeded this population size in absolute numbers. <cite>cutoff_rel</cite> takes precedence
+over <cite>cutoff_abs</cite>.</p>
+</dd>
+<dt><strong>cutoff_rel</strong><span class="classifier">float</span></dt><dd><p>Exclude families that never exceeded this population size, expressed as a fraction of the total population.
+<cite>cutoff_rel</cite> takes precedence over <cite>cutoff_abs</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Number of cells at each timestep, dimensions: <code class="docutils literal notranslate"><span class="pre">timesteps+1</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.update_dynamic_fields">
+<span class="sig-name descname"><span class="pre">update_dynamic_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.update_dynamic_fields" title="Link to this definition">¶</a></dt>
+<dd><p>Update “fields” from the current LGCA state that store important variables to compute other dynamic steps.</p>
+<p>Computes <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.cell_density</span></code>, number of particles at each lattice node.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lgca.nove_ib_base.NoVE_IBLGCA_base.velocitychannels">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">velocitychannels</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#lgca.nove_ib_base.NoVE_IBLGCA_base.velocitychannels" title="Link to this definition">¶</a></dt>
+<dd><p>(Class attribute.) Number of velocity channels.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

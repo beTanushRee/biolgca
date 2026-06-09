@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lgca.ms_1d.MSLGCA_NoVE_1D &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/methods.css?v=9926c3b1" />
+    <script src="../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="lgca.ms_cubic" href="lgca.ms_cubic.html" />
+    <link rel="prev" title="lgca.ms_1d.MSLGCA_1D" href="lgca.ms_1d.MSLGCA_1D.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="../index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../full_api.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="lgca.html">lgca</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="lgca.html#references">References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.get_lgca.html">lgca.get_lgca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base.html">lgca.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base_extensions.html">lgca.base_extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.cubic_ext.html">lgca.cubic_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_base.html">lgca.ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_interactions.html">lgca.ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.interactions.html">lgca.interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_1d.html">lgca.lgca_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_3dmoore.html">lgca.lgca_3dmoore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_cubic.html">lgca.lgca_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_hex.html">lgca.lgca_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_square.html">lgca.lgca_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.list_utils.html">lgca.list_utils</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="lgca.ms_1d.html">lgca.ms_1d</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="lgca.ms_1d.MSLGCA_1D.html">lgca.ms_1d.MSLGCA_1D</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">lgca.ms_1d.MSLGCA_NoVE_1D</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_cubic.html">lgca.ms_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_hex.html">lgca.ms_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_interactions.html">lgca.ms_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_moore.html">lgca.ms_moore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_square.html">lgca.ms_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.multispecies_base.html">lgca.multispecies_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_base.html">lgca.nove_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_base.html">lgca.nove_ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_interactions.html">lgca.nove_ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_interactions.html">lgca.nove_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.plots.html">lgca.plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_ext.html">lgca.square_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_plotting.html">lgca.square_plotting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../full_api.html">API Reference</a><ul>
+  <li><a href="lgca.html">lgca</a><ul>
+  <li><a href="lgca.ms_1d.html">lgca.ms_1d</a><ul>
+      <li>Previous: <a href="lgca.ms_1d.MSLGCA_1D.html" title="previous chapter">lgca.ms_1d.MSLGCA_1D</a></li>
+      <li>Next: <a href="lgca.ms_cubic.html" title="next chapter">lgca.ms_cubic</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="lgca-ms-1d-mslgca-nove-1d">
+<h1>lgca.ms_1d.MSLGCA_NoVE_1D<a class="headerlink" href="#lgca-ms-1d-mslgca-nove-1d" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lgca.ms_1d.</span></span><span class="sig-name descname"><span class="pre">MSLGCA_NoVE_1D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_species</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="lgca.multispecies_base.MultiSpeciesNoVE_LGCA_base.html#lgca.multispecies_base.MultiSpeciesNoVE_LGCA_base" title="lgca.multispecies_base.MultiSpeciesNoVE_LGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiSpeciesNoVE_LGCA_base</span></code></a>, <a class="reference internal" href="lgca.lgca_1d.NoVE_LGCA_1D.html#lgca.lgca_1d.NoVE_LGCA_1D" title="lgca.lgca_1d.NoVE_LGCA_1D"><code class="xref py py-class docutils literal notranslate"><span class="pre">NoVE_LGCA_1D</span></code></a></p>
+<p>No-volume-exclusion multi-species LGCA on a 1D lattice.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.apply_abc">
+<span class="sig-name descname"><span class="pre">apply_abc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.apply_abc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply absorbing boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.apply_inflowbc">
+<span class="sig-name descname"><span class="pre">apply_inflowbc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.apply_inflowbc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply inflow boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.apply_pbc">
+<span class="sig-name descname"><span class="pre">apply_pbc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.apply_pbc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply periodic boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.apply_rbc">
+<span class="sig-name descname"><span class="pre">apply_rbc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.apply_rbc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply reflecting boundary conditions.</p>
+<p>Update <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, using the shadow border nodes and respecting the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.calc_entropy">
+<span class="sig-name descname"><span class="pre">calc_entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.calc_entropy" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate entropy of the lattice.
+:type base: 
+:param base: base of the logarithm, defaults to 2
+:return: entropy according to information theory as scalar</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.calc_flux">
+<span class="sig-name descname"><span class="pre">calc_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.calc_flux" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the flux vector for all lattice sites in <cite>nodes</cite>.</p>
+<p>The elements of the flux vectors are computed as the dot product between the LGCA’s neighborhood vectors and
+the velocity channel configuration in <cite>nodes</cite>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>nodes</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Lattice configuration to compute the flux for. Must have more than or the same number of
+dimensions as <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code> and <code class="docutils literal notranslate"><span class="pre">nodes.shape[-1]</span> <span class="pre">&gt;=</span> <span class="pre">self.velocitychannels</span></code>.
+Is typically <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Array of flux vectors at each lattice site. Dimensions: <code class="docutils literal notranslate"><span class="pre">nodes.shape[:-1]</span> <span class="pre">+</span> <span class="pre">(len(self.c),)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.calc_mean_alignment">
+<span class="sig-name descname"><span class="pre">calc_mean_alignment</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.calc_mean_alignment" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the mean alignment measure.
+The mean alignment is a measure for local alignment of particle orientation in the lattice.
+It is calculated as the agreement in direction between the ﬂux of a lattice site and the ﬂux of the director
+field
+summed up and normalized over all lattice sites.
+.. note:: This is buggy!
+:return: Local alignment parameter: ranging from -1 (antiparallel alignment) through 0 (no alignment)
+to 1 (parallel alignment)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.calc_normalized_entropy">
+<span class="sig-name descname"><span class="pre">calc_normalized_entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.calc_normalized_entropy" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate entropy of the lattice normalized to maximal possible entropy.
+:type base: 
+:param base: base of the logarithm, defaults to 2
+:return: normalized entropy as scalar</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.calc_permutations">
+<span class="sig-name descname"><span class="pre">calc_permutations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.calc_permutations" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize lazy computation structures for permutations.
+Only compute permutations when actually needed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.calc_polar_alignment_parameter">
+<span class="sig-name descname"><span class="pre">calc_polar_alignment_parameter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.calc_polar_alignment_parameter" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the polar alignment parameter.
+The polar alignment parameter is a measure for global agreement of particle orientation in the lattice.
+It is calculated as the magnitude of the sum of the velocities of all particles normalized by the number
+of particles.
+:return: Polar alignment parameter of the lattice from 0 (no alignment) to 1 (complete alignment)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.channel_weight">
+<span class="sig-name descname"><span class="pre">channel_weight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qty</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.channel_weight" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate weights for the velocity channels in interactions depending on a field <cite>qty</cite>.</p>
+<p>The weight for the right rsp. left velocity channel is given by the value of <cite>qty</cite> of the right rsp. left
+neighboring node.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>qty</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Scalar field with the same shape as <code class="docutils literal notranslate"><span class="pre">self.cell_density</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> of <cite>float</cite></dt><dd><p>Weights for the velocity channels of shape <code class="docutils literal notranslate"><span class="pre">self.dims</span> <span class="pre">+</span> <span class="pre">(self.velocitychannels,)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.get_flux_permutations">
+<span class="sig-name descname"><span class="pre">get_flux_permutations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_particles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.get_flux_permutations" title="Link to this definition">¶</a></dt>
+<dd><p>Get flux permutations for <code class="docutils literal notranslate"><span class="pre">n_particles</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.get_permutations">
+<span class="sig-name descname"><span class="pre">get_permutations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_particles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.get_permutations" title="Link to this definition">¶</a></dt>
+<dd><p>Get permutations for <code class="docutils literal notranslate"><span class="pre">n_particles</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>n_particles</strong><span class="classifier">int</span></dt><dd><p>Number of occupied channels.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy.ndarray</dt><dd><p>Array of permutations for <code class="docutils literal notranslate"><span class="pre">n_particles</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.gradient">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qty</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the gradient of qty along all axes.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>qty</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Quantity to take the gradient of. Needs to have the same number of dimensions as <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">qty.shape</span> <span class="pre">==</span> <span class="pre">self.nodes.shape[:-1]</span></code> the result can be indexed with the LGCA coordinates (see example).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p>Computed gradient. Dimensions: <code class="docutils literal notranslate"><span class="pre">qty.shape</span> <span class="pre">+</span> <span class="pre">(len(self.c),)</span></code>. If <code class="docutils literal notranslate"><span class="pre">self</span></code> and <code class="docutils literal notranslate"><span class="pre">qty</span></code> are 2D arrays,
+<code class="docutils literal notranslate"><span class="pre">gradient(qty)[...,0]</span></code> is the gradient in x direction and <code class="docutils literal notranslate"><span class="pre">gradient(qty)[...,1]</span></code> the gradient in
+y direction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The gradient is calculated using <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.gradient()</span></code> with stepwidth h=0.5
+(s.t. no normalization takes place).
+It is computed as the central finite difference with equidistant support points and supports one-sided
+differences at the boundaries.</p>
+<p>In most cases this yields the simple difference between the two closest array elements in the given direction.
+For example, the gradient at position 1 of <code class="docutils literal notranslate"><span class="pre">np.array([1,</span> <span class="pre">2,</span> <span class="pre">4])</span></code> would be (4 - 1)/(2 * 0.5) = 3.</p>
+<p class="rubric">Examples</p>
+<p>If the input quantity has the same x (and y) dimensions as the LGCA’s nodes, the gradient at each node
+position can be accessed the same way as the node itself.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">lgca</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_lgca</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># define a square LGCA to illustrate dimensions</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s1">&#39;square&#39;</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (xdim, ydim, number of channels)</span>
+<span class="go">(4, 5, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_qty</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>                   <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>                   <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>                   <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_qty</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (xdim, ydim)</span>
+<span class="go">(4, 5)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grad</span> <span class="o">=</span> <span class="n">lgca</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">my_qty</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grad</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (xdim, ydim, number of dimensions)</span>
+<span class="go">(4, 5, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># address like internal LGCA fields: first dimension is x (printed vertically),</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># second dimension is y (printed horizontally), this can be a bit confusing</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">coord</span> <span class="ow">in</span> <span class="n">lgca</span><span class="o">.</span><span class="n">coord_pairs</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">grad</span><span class="p">[</span><span class="n">coord</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">2</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gradient at index&quot;</span><span class="p">,</span> <span class="n">coord</span><span class="p">,</span> <span class="s2">&quot;is &quot;</span><span class="p">,</span> <span class="n">grad</span><span class="p">[</span><span class="n">coord</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Configuration at index &quot;</span><span class="p">,</span> <span class="n">coord</span><span class="p">,</span> <span class="s2">&quot; is &quot;</span><span class="p">,</span> <span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">coord</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>              <span class="s2">&quot;, with cell density &quot;</span><span class="p">,</span> <span class="n">lgca</span><span class="o">.</span><span class="n">cell_density</span><span class="p">[</span><span class="n">coord</span><span class="p">])</span>
+<span class="go">Gradient at index (1, 3) is  [3. 0.]</span>
+<span class="go">Configuration at index  (1, 3)  is  [False False False  True] , with cell density  1</span>
+</pre></div>
+</div>
+<p>The first element of the gradient holds the gradient in x direction, the second element the gradient in
+y direction. Note that <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3)</span></code> is the index corresponding to a logical non-border coordinate <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">2)</span></code>
+if the interaction radius is 1. This is relevant for defining a custom field qty: Only the field values at
+non-border indices will be “felt” by the particles in the LGCA if the interaction is defined accordingly,
+but border nodes can be used to specify the field’s boundary conditions.</p>
+<p>The gradient in x direction is 3 = (3 - 0)/1. In y direction it is 0 = (1 - 1)/1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.init_coords">
+<span class="sig-name descname"><span class="pre">init_coords</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.init_coords" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize LGCA coordinates.</p>
+<p>These are used to index the lattice nodes logically and programmatically (see below).
+Initializes <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nonborder</span></code> and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.xcoords</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_dims" title="lgca.ms_1d.MSLGCA_NoVE_1D.set_dims"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_dims</span></code></a></dt><dd><p>Set LGCA dimensions.</p>
+</dd>
+<dt><a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.init_nodes" title="lgca.ms_1d.MSLGCA_NoVE_1D.init_nodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init_nodes</span></code></a></dt><dd><p>Initialize LGCA lattice configuration.</p>
+</dd>
+<dt><a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_r_int" title="lgca.ms_1d.MSLGCA_NoVE_1D.set_r_int"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_r_int</span></code></a></dt><dd><p>Change the interaction radius.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p><code class="xref py py-attr docutils literal notranslate"><span class="pre">self.xcoords</span></code> holds the logical coordinates of non-border nodes starting with 0. Non-border nodes
+belong to the lattice in the mathematical definition of the LGCA, while border nodes (=shadow nodes) are only
+included in order to implement boundary conditions.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s1">&#39;lin&#39;</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">xcoords</span>
+<span class="go">array([0., 1., 2.])</span>
+</pre></div>
+</div>
+<p><code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nonborder</span></code> holds the programmatical coordinates of non-border nodes, i.e. the indices of the
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code> array where non-border nodes are stored. This is why it is a tuple: Because it
+is used to index a numpy array. All non-border lattice nodes can be called as <code class="docutils literal notranslate"><span class="pre">self.nodes[self.nonborder]</span></code>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s1">&#39;lin&#39;</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># default: periodic boundary conditions</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">r_int</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># show contents of the lattice</span>
+<span class="go">array([0, 0, 1, 0, 0])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">array([0, 1, 0])</span>
+</pre></div>
+</div>
+<p>Summing along the last axis means summing over all channels of a node since we are interested in the geometry.
+The first and the last element in the output of <code class="docutils literal notranslate"><span class="pre">lgca.nodes.sum(-1)</span></code> are the contents of the border (=shadow)
+nodes, which reflects the interaction radius of 1. The innermost three elements are the contents of the
+non-border nodes. Accordingly we find their indices to be:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span>
+<span class="go">(array([1, 2, 3]),)</span>
+</pre></div>
+</div>
+<p>In one dimension the y component of the tuple is empty.
+Changing the interaction radius updates the shape of <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code> by including more border (=shadow)
+nodes. This also changes the coordinates. With an interaction radius of 3, there is 3 border nodes on each side
+enveloping the non-border nodes whose contents remain the same. Therefore the first non-border node has the
+index 3.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">set_r_int</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># change the interaction radius</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">r_int</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># show contents of the lattice</span>
+<span class="go">array([0, 1, 0, 0, 1, 0, 0, 1, 0])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span>
+<span class="go">(array([3, 4, 5]),)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.init_nodes">
+<span class="sig-name descname"><span class="pre">init_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.init_nodes" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize LGCA lattice configuration. Create the lattice and then assign particles to
+channels in the nodes. In the implementation, set <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>.</p>
+<p>Must match what is done in <a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_dims" title="lgca.ms_1d.MSLGCA_NoVE_1D.set_dims"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_dims()</span></code></a> and <a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.init_coords" title="lgca.ms_1d.MSLGCA_NoVE_1D.init_coords"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init_coords()</span></code></a>.
+For arguments and attribute types see <a class="reference internal" href="lgca.base.LGCA_base.html#lgca.base.LGCA_base" title="lgca.base.LGCA_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">lgca.base.LGCA_base</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.nb_sum">
+<span class="sig-name descname"><span class="pre">nb_sum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">addCenter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.nb_sum" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate sum of values in neighboring lattice sites of each lattice site.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>qty</strong> – ndarray in which neighboring values have to be added
+first dimension indexes lattice sites</p></li>
+<li><p><strong>addCenter</strong> – toggle adding central value</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>sum as ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.plot_density">
+<span class="sig-name descname"><span class="pre">plot_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density_t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hot_r'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset_t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cbarlabel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.plot_density" title="Link to this definition">¶</a></dt>
+<dd><p>Create a plot showing the number of particles per lattice site.
+:type density_t: 
+:param density_t: particle number per lattice site (ndarray of dimension (timesteps + 1,) + self.dims)
+:type figindex: 
+:param figindex: number of the figure to create/activate
+:type figsize: 
+:param figsize: desired figure size
+:type cmap: 
+:param cmap: matplotlib color map for encoding the number of particles
+:return: plot as a matplotlib.image</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.plot_flux">
+<span class="sig-name descname"><span class="pre">plot_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes_t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbarwidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.plot_flux" title="Link to this definition">¶</a></dt>
+<dd><p>Plot flux in each node over time. X axis: 1D lattice, y axis: time.</p>
+<p>A flux vector to the left is indicated by a blue color of the node, a flux vector to the right by red. If the
+velocities of all particles cancel out, the node is colored in black. Empty nodes are white. A color bar
+illustrates the mapping from colors to flux direction.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>nodes_t</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>, optional</span></dt><dd><p>Node configurations for a lattice over time, used to calculate the flux and plot it. If set to None and a
+simulation has been performed before with <code class="docutils literal notranslate"><span class="pre">record=True</span></code>, the result of the simulation is plotted.
+Dimensions: <code class="docutils literal notranslate"><span class="pre">(timesteps</span> <span class="pre">+</span> <span class="pre">1,)</span> <span class="pre">+</span> <span class="pre">self.dims</span> <span class="pre">+</span> <span class="pre">(self.K,)</span></code>.</p>
+</dd>
+<dt><strong>cbar</strong><span class="classifier">bool, default=True</span></dt><dd><p>Draw a color bar indicating the flux coding.</p>
+</dd>
+<dt><strong>colorbarwidth</strong><span class="classifier">float</span></dt><dd><p>Width of the additional axis for the color bar, passed to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">mpl_toolkits.axes_grid1.axes_divider.AxesDivider.append_axes()</span></code>.</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Arguments to be passed on to <a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.setup_figure" title="lgca.ms_1d.MSLGCA_NoVE_1D.setup_figure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setup_figure()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.image.AxesImage</span></code></dt><dd><p>Density plot over time.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.setup_figure" title="lgca.ms_1d.MSLGCA_NoVE_1D.setup_figure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup_figure</span></code></a></dt><dd><p>Manage basic layout.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.print_interactions">
+<span class="sig-name descname"><span class="pre">print_interactions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.print_interactions" title="Link to this definition">¶</a></dt>
+<dd><p>Print the list of pre-implemented interactions for this LGCA type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.print_nodes">
+<span class="sig-name descname"><span class="pre">print_nodes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.print_nodes" title="Link to this definition">¶</a></dt>
+<dd><p>Print the full lattice configuration as integers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.propagation">
+<span class="sig-name descname"><span class="pre">propagation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.propagation" title="Link to this definition">¶</a></dt>
+<dd><p>Perform the transport step of the LGCA: Move particles through the lattice according to their velocity.</p>
+<p>Updates <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code> such that resting particles (the contents of <code class="docutils literal notranslate"><span class="pre">self.nodes[:,</span> <span class="pre">2:]</span></code>) stay in their
+position and particles in velocity channels (the contents of <code class="docutils literal notranslate"><span class="pre">self.nodes[:,</span> <span class="pre">:2]</span></code>) are relocated according to
+the direction of the channel they reside in. Boundary conditions are enforced later by
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">apply_boundaries()</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">base.LGCA_base.nodes</span></code></dt><dd><p>State of the lattice showing the structure of the <code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> array.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s1">&#39;lin&#39;</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">restchannels</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">cell_density</span><span class="p">[</span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span><span class="p">]</span>
+<span class="go">array([0, 0, 0, 3, 0])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span><span class="p">]</span>
+<span class="go">array([[False, False, False],</span>
+<span class="go">       [False, False, False],</span>
+<span class="go">       [False, False, False],</span>
+<span class="go">       [ True,  True, True],</span>
+<span class="go">       [False, False, False]])</span>
+</pre></div>
+</div>
+<p>Before propagation, three particles occupy the fourth node. One resides in the velocity channel to the right,
+one in the velocity channel to the left and one in the resting channel.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">propagation</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">update_dynamic_fields</span><span class="p">()</span>  <span class="c1"># to update lgca.cell_density</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">cell_density</span><span class="p">[</span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span><span class="p">]</span>
+<span class="go">array([0, 0, 1, 1, 1])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lgca</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">lgca</span><span class="o">.</span><span class="n">nonborder</span><span class="p">]</span>
+<span class="go">array([[False, False, False],</span>
+<span class="go">       [False, False, False],</span>
+<span class="go">       [False,  True, False],</span>
+<span class="go">       [False, False, True],</span>
+<span class="go">       [ True, False, False]])</span>
+</pre></div>
+</div>
+<p>The particle with velocity 1 has moved to the right velocity channel in the fifth node. The particle in the
+velocity channel to the left has moved to the respective channel in the third node. The resting particle stayed
+in its channel in the fourth node.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.random_reset">
+<span class="sig-name descname"><span class="pre">random_reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.random_reset" title="Link to this definition">¶</a></dt>
+<dd><p>Populate a total density distributed over all species.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.set_bc">
+<span class="sig-name descname"><span class="pre">set_bc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_bc" title="Link to this definition">¶</a></dt>
+<dd><p>Set the boundary conditions.</p>
+<p>Selects a method which is called every timestep to enforce boundary conditions.
+The methods to select from are implemented in the derived classes. The chosen one is assigned to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">self.apply_boundaries()</span></code>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>bc</strong><span class="classifier">{‘absorbing’, ‘reflecting’, ‘periodic’, ‘inflow’}</span></dt><dd><p>Boundary conditions. Not all bc are supported in all geometries (yet).</p>
+<p>Aliases: absorbing: <code class="docutils literal notranslate"><span class="pre">'absorb',</span> <span class="pre">'abs',</span> <span class="pre">'abc'</span></code>; reflecting: <code class="docutils literal notranslate"><span class="pre">'reflect',</span> <span class="pre">'refl',</span> <span class="pre">'rbc'</span></code>;
+periodic: <code class="docutils literal notranslate"><span class="pre">'pbc'</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.set_dims">
+<span class="sig-name descname"><span class="pre">set_dims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restchannels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_dims" title="Link to this definition">¶</a></dt>
+<dd><p>Set the dimensions of the instance according to given values. Sets self.l, self.K, self.dims and self.restchannels
+:type dims: 
+:param dims: desired lattice size (int or array-like)
+:type nodes: 
+:param nodes: existing lattice to use (ndarray)
+:type restchannels: 
+:param restchannels: desired number of resting channels, will be capped to 1 if &gt;1 because of no volume exclusion</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.set_interaction">
+<span class="sig-name descname"><span class="pre">set_interaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_interaction" title="Link to this definition">¶</a></dt>
+<dd><p>Set the interaction rule and respective needed parameters.</p>
+<p>Set <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction</span></code> and possibly add entries in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction_params</span></code>.
+Do not use this to specify a custom interaction. In order to do this (as of now), <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction</span></code>
+and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.interaction_params</span></code> must be manipulated directly from an external script.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>kwargs[‘interaction’]</strong><span class="classifier">str, default=’random_walk’</span></dt><dd><p>Name of the predefined interaction in <a class="reference internal" href="lgca.interactions.html#module-lgca.interactions" title="lgca.interactions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lgca.interactions</span></code></a>.</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Interaction parameters.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.set_r_int">
+<span class="sig-name descname"><span class="pre">set_r_int</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.set_r_int" title="Link to this definition">¶</a></dt>
+<dd><p>Change the interaction radius. Update shadow border nodes accordingly.</p>
+<p>This has effects on <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes</span></code>, the coordinates and the computed fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>r</strong><span class="classifier">int</span></dt><dd><p>New interaction radius.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.setup_figure">
+<span class="sig-name descname"><span class="pre">setup_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(8,</span> <span class="pre">8)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight_layout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.setup_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Create a <code class="xref py py-mod docutils literal notranslate"><span class="pre">matplotlib</span></code> figure and manage basic layout.</p>
+<p>Used by the class’ plotting functions.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>figindex</strong><span class="classifier">int or str, optional</span></dt><dd><p>An identifier for the figure (passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">matplotlib.pyplot.figure()</span></code>). If it is a string, the
+figure label and the window title is set to this value.</p>
+</dd>
+<dt><strong>figsize</strong><span class="classifier">tuple of int or tuple of float with 2 elements, default=(8,8)</span></dt><dd><p>Desired figure size in inches <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+</dd>
+<dt><strong>tight_layout</strong><span class="classifier">bool, default=True</span></dt><dd><p>If <code class="xref py py-meth docutils literal notranslate"><span class="pre">matplotlib.figure.Figure.tight_layout()</span></code> is called for padding between and around subplots.</p>
+</dd>
+<dt><strong>tmax</strong><span class="classifier">int or float</span></dt><dd><p>Maximum simulation time to plot in order to scale the y axis.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>fig</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></span></dt><dd><p>New customized figure.</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></span></dt><dd><p>Drawing axis associated with <cite>fig</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.plot_density" title="lgca.ms_1d.MSLGCA_NoVE_1D.plot_density"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_density</span></code></a></dt><dd><p>Plot particle density over time.</p>
+</dd>
+<dt><a class="reference internal" href="#lgca.ms_1d.MSLGCA_NoVE_1D.plot_flux" title="lgca.ms_1d.MSLGCA_NoVE_1D.plot_flux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_flux</span></code></a></dt><dd><p>Plot flux over time.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.timeevo">
+<span class="sig-name descname"><span class="pre">timeevo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timesteps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recordN</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorddens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showprogress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recordpertype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.timeevo" title="Link to this definition">¶</a></dt>
+<dd><p>Perform a simulation of the LGCA for <cite>timesteps</cite> timesteps.</p>
+<p>Different quantities can be recorded during the simulation, e.g. the total number of particles at each
+timestep. They are stored in LGCA attributes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>timesteps</strong><span class="classifier">int, default=100</span></dt><dd><p>How long the simulation should be performed.</p>
+</dd>
+<dt><strong>record</strong><span class="classifier">bool, default=False</span></dt><dd><p>Record the full lattice configuration for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.nodes_t</span></code>.</p>
+</dd>
+<dt><strong>recorddens</strong><span class="classifier">bool, default=True</span></dt><dd><p>Record the number of particles at each lattice site for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.dens_t</span></code>.</p>
+</dd>
+<dt><strong>recordN</strong><span class="classifier">bool, default=False</span></dt><dd><p>Record the total number of particles in the lattice for each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.n_t</span></code>.</p>
+</dd>
+<dt><strong>recordpertype</strong><span class="classifier">bool, default=False</span></dt><dd><p>Record the number of particles in velocity channels/resting channels at each lattice site for
+each timestep in <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.velcells_t</span></code> and <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.restcells_t</span></code>, respectively.</p>
+</dd>
+<dt><strong>showprogress</strong><span class="classifier">bool, default=True</span></dt><dd><p>Show a simple progress bar with a percentage of performed timesteps in the standard output.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.timestep">
+<span class="sig-name descname"><span class="pre">timestep</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.timestep" title="Link to this definition">¶</a></dt>
+<dd><p>Update the state of the LGCA from time k to k+1. Includes the interaction and propagation steps.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.total_population">
+<span class="sig-name descname"><span class="pre">total_population</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.total_population" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the amount of particles in the lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>int</dt><dd><p>Total population size.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.ms_1d.MSLGCA_NoVE_1D.update_dynamic_fields">
+<span class="sig-name descname"><span class="pre">update_dynamic_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lgca.ms_1d.MSLGCA_NoVE_1D.update_dynamic_fields" title="Link to this definition">¶</a></dt>
+<dd><p>Update “fields” from the current LGCA state that store important variables to compute other dynamic steps.</p>
+<p>Computes <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.cell_density</span></code>, number of particles at each lattice node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

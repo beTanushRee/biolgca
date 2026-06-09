@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Welcome to the biolgca Documentation! &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/css/methods.css?v=9926c3b1" />
+    <script src="_static/documentation_options.js?v=2709fde1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting started" href="getting_started.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="#">
+              <img class="logo" src="_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="#">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="full_api.html">API Reference</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+      <li>Next: <a href="getting_started.html" title="next chapter">Getting started</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="welcome-to-the-biolgca-documentation">
+<h1>Welcome to the biolgca Documentation!<a class="headerlink" href="#welcome-to-the-biolgca-documentation" title="Link to this heading">¶</a></h1>
+<p><a class="reference external" href="https://github.com/sisyga/biolgca">biolgca</a> is a Python package for
+simulating lattice-gas cellular automata (LGCA) in biological contexts.</p>
+<section id="lgca">
+<h2>LGCA<a class="headerlink" href="#lgca" title="Link to this heading">¶</a></h2>
+<p>LGCA are cellular automata with an extended channel state space. Particles or
+cells occupy velocity channels, so the lattice state records both the number of
+cells at each node and their movement directions. The package supports
+classical, identity-based, volume-exclusion-free and multi-species LGCA models.</p>
+<p>For a broader modelling introduction, see the
+<a class="reference external" href="https://en.wikipedia.org/wiki/BIO-LGCA">BIO-LGCA Wikipedia article</a> and the
+BIO-LGCA method paper:
+<a class="reference external" href="https://doi.org/10.1371/journal.pcbi.1009066">Deutsch et al. 2021</a>.</p>
+</section>
+<section id="supported-models">
+<h2>Supported models<a class="headerlink" href="#supported-models" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="_autosummary/lgca.get_lgca.html#lgca.get_lgca" title="lgca.get_lgca"><code class="xref py py-func docutils literal notranslate"><span class="pre">lgca.get_lgca()</span></code></a> factory selects a simulator class from these axes:</p>
+<ul class="simple">
+<li><p>classical LGCA with volume exclusion</p></li>
+<li><p>identity-based LGCA with volume exclusion</p></li>
+<li><p>classical LGCA without volume exclusion</p></li>
+<li><p>identity-based LGCA without volume exclusion</p></li>
+<li><p>classical multi-species LGCA with or without volume exclusion</p></li>
+</ul>
+<p>Supported geometries are 1D linear, 2D square, 2D hexagonal, 3D cubic and 3D
+Moore lattices. Multi-species identity-based LGCA are not implemented yet.</p>
+<p>Current analysis helpers include density, flux, flow, state-space, scalar-field,
+vector-field, property and family-population plots. Plotting features require
+the optional plotting dependencies.</p>
+</section>
+<section id="quick-example">
+<h2>Quick example<a class="headerlink" href="#quick-example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lgca</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_lgca</span>
+
+<span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="s2">&quot;hex&quot;</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;alignment&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="o">=</span><span class="s2">&quot;refl&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">lgca</span><span class="o">.</span><span class="n">timeevo</span><span class="p">(</span><span class="n">timesteps</span><span class="o">=</span><span class="mi">132</span><span class="p">,</span> <span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">lgca</span><span class="o">.</span><span class="n">plot_flux</span><span class="p">()</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id1">
+<img alt="_images/alignment_small.png" src="_images/alignment_small.png" />
+<figcaption>
+<p><span class="caption-text">Alignment interaction on a hexagonal lattice.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="more-examples">
+<h2>More examples<a class="headerlink" href="#more-examples" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img alt="_images/excitable_medium_small.png" src="_images/excitable_medium_small.png" />
+<figcaption>
+<p><span class="caption-text">Excitable medium</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img alt="_images/go_and_grow_density_small.png" src="_images/go_and_grow_density_small.png" />
+<figcaption>
+<p><span class="caption-text">Go-or-grow density</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img alt="_images/go_and_grow_rb_small.png" src="_images/go_and_grow_rb_small.png" />
+<figcaption>
+<p><span class="caption-text">Go-or-grow birth rate</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="questions-and-contributions">
+<h2>Questions and contributions<a class="headerlink" href="#questions-and-contributions" title="Link to this heading">¶</a></h2>
+<p>Issues are tracked on the <a class="reference external" href="https://github.com/sisyga/biolgca/issues">GitHub issue tracker</a>.
+For contribution notes, see the repository <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and GitHub wiki.</p>
+<p>Contact:</p>
+<ul class="simple">
+<li><p>Simon Syga: <a class="reference external" href="mailto:simon&#46;syga&#37;&#52;&#48;tu-dresden&#46;de">simon<span>&#46;</span>syga<span>&#64;</span>tu-dresden<span>&#46;</span>de</a></p></li>
+<li><p>Bianca Güttner: <a class="reference external" href="mailto:bianca&#46;guettner&#37;&#52;&#48;nct-dresden&#46;de">bianca<span>&#46;</span>guettner<span>&#64;</span>nct-dresden<span>&#46;</span>de</a></p></li>
+</ul>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading">¶</a></h2>
+<p>BSD 3-clause license. See <code class="docutils literal notranslate"><span class="pre">LICENSE.txt</span></code> in the repository.</p>
+<p>Copyright (C) 2018-2026 Technische Universität Dresden.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

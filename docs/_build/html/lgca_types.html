@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Types of LGCA &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/css/methods.css?v=9926c3b1" />
+    <script src="_static/documentation_options.js?v=2709fde1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Factory reference" href="factory_reference.html" />
+    <link rel="prev" title="User Guide" href="user_guide.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html">
+              <img class="logo" src="_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="user_guide.html">User Guide</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Types of LGCA</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#classical-lgca">Classical LGCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#identity-based-lgca">Identity-based LGCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lgca-without-volume-exclusion">LGCA without volume exclusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#identity-based-lgca-without-volume-exclusion">Identity-based LGCA without volume exclusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-species-lgca">Multi-species LGCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#data-model-summary">Data model summary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="factory_reference.html">Factory reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_geometries.html">Lattice geometries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactions_summary.html">Built-in interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="planned_topics.html">Planned documentation topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="full_api.html">API Reference</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="user_guide.html">User Guide</a><ul>
+      <li>Previous: <a href="user_guide.html" title="previous chapter">User Guide</a></li>
+      <li>Next: <a href="factory_reference.html" title="next chapter">Factory reference</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="types-of-lgca">
+<h1>Types of LGCA<a class="headerlink" href="#types-of-lgca" title="Link to this heading">¶</a></h1>
+<p>The simulator implements several lattice-gas cellular automata families. The
+two main modelling axes are volume exclusion and identity tracking. A third
+axis, <code class="docutils literal notranslate"><span class="pre">n_species</span></code>, selects classical multi-species classes.</p>
+<p>The snippets below assume <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">lgca</span> <span class="pre">import</span> <span class="pre">get_lgca</span></code>.</p>
+<section id="classical-lgca">
+<h2>Classical LGCA<a class="headerlink" href="#classical-lgca" title="Link to this heading">¶</a></h2>
+<p>Classical LGCA enforce volume exclusion: each channel is either empty or
+occupied by one particle. Particles do not carry individual properties. The
+state array stores boolean-like occupancy values with the channel axis last.</p>
+<p>Use this family with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">ve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ib</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="identity-based-lgca">
+<h2>Identity-based LGCA<a class="headerlink" href="#identity-based-lgca" title="Link to this heading">¶</a></h2>
+<p>Identity-based LGCA also enforce volume exclusion, but occupied channels store
+particle IDs instead of plain occupancy. Per-particle properties are stored in
+<code class="docutils literal notranslate"><span class="pre">lgca.props</span></code> and can be recorded during simulations.</p>
+<p>Use this family with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">ve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ib</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="lgca-without-volume-exclusion">
+<h2>LGCA without volume exclusion<a class="headerlink" href="#lgca-without-volume-exclusion" title="Link to this heading">¶</a></h2>
+<p>NoVE LGCA allow channels to hold counts greater than one. This is useful for
+density-based models where individual cells do not need to be distinguished.
+Several NoVE interactions assume no rest channels; pass <code class="docutils literal notranslate"><span class="pre">restchannels=0</span></code> when
+using alignment-style NoVE rules such as <code class="docutils literal notranslate"><span class="pre">dd_alignment</span></code> or <code class="docutils literal notranslate"><span class="pre">di_alignment</span></code>.</p>
+<p>Use this family with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">ve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ib</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">restchannels</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="identity-based-lgca-without-volume-exclusion">
+<h2>Identity-based LGCA without volume exclusion<a class="headerlink" href="#identity-based-lgca-without-volume-exclusion" title="Link to this heading">¶</a></h2>
+<p>NoVE identity-based LGCA allow multiple labelled cells per node while
+preserving individual or family properties. These models are used for
+heterogeneous proliferating populations, including the go-or-grow and
+glioblastoma interaction variants.</p>
+<p>Use this family with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">ve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ib</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;go_or_grow&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="multi-species-lgca">
+<h2>Multi-species LGCA<a class="headerlink" href="#multi-species-lgca" title="Link to this heading">¶</a></h2>
+<p>Multi-species LGCA are selected with <code class="docutils literal notranslate"><span class="pre">n_species</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>. They are currently
+classical models, with or without volume exclusion. Identity-based
+multi-species models are not implemented. Multi-species state arrays include a
+species axis before the channel axis.</p>
+<p>Use this family with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lgca</span> <span class="o">=</span> <span class="n">get_lgca</span><span class="p">(</span><span class="n">n_species</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">restchannels</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">interaction</span><span class="o">=</span><span class="s2">&quot;excitable_medium_ms&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The current multi-species interaction library is intentionally small. See
+<a class="reference internal" href="interactions_summary.html"><span class="doc">Built-in interactions</span></a> for supported rules.</p>
+</section>
+<section id="data-model-summary">
+<h2>Data model summary<a class="headerlink" href="#data-model-summary" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Channel content</p></th>
+<th class="head"><p>Individual properties</p></th>
+<th class="head"><p>Species axis</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Classical</p></td>
+<td><p>Occupancy</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Identity-based</p></td>
+<td><p>Particle ID</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>NoVE classical</p></td>
+<td><p>Particle count</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>NoVE identity-based</p></td>
+<td><p>Lists or arrays of particle IDs</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Multi-species</p></td>
+<td><p>Occupancy or count by species</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

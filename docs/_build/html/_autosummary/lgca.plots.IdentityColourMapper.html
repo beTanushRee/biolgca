@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lgca.plots.IdentityColourMapper &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/methods.css?v=9926c3b1" />
+    <script src="../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="lgca.plots.PropertyColourMapper" href="lgca.plots.PropertyColourMapper.html" />
+    <link rel="prev" title="lgca.plots" href="lgca.plots.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="../index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../full_api.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="lgca.html">lgca</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="lgca.html#references">References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.get_lgca.html">lgca.get_lgca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base.html">lgca.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base_extensions.html">lgca.base_extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.cubic_ext.html">lgca.cubic_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_base.html">lgca.ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_interactions.html">lgca.ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.interactions.html">lgca.interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_1d.html">lgca.lgca_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_3dmoore.html">lgca.lgca_3dmoore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_cubic.html">lgca.lgca_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_hex.html">lgca.lgca_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_square.html">lgca.lgca_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.list_utils.html">lgca.list_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_1d.html">lgca.ms_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_cubic.html">lgca.ms_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_hex.html">lgca.ms_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_interactions.html">lgca.ms_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_moore.html">lgca.ms_moore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_square.html">lgca.ms_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.multispecies_base.html">lgca.multispecies_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_base.html">lgca.nove_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_base.html">lgca.nove_ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_interactions.html">lgca.nove_ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_interactions.html">lgca.nove_interactions</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="lgca.plots.html">lgca.plots</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">lgca.plots.IdentityColourMapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.PropertyColourMapper.html">lgca.plots.PropertyColourMapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.clip_frequencies.html">lgca.plots.clip_frequencies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.cmap_discretize.html">lgca.plots.cmap_discretize</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.colorbar_index.html">lgca.plots.colorbar_index</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.draw_wedges.html">lgca.plots.draw_wedges</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.estimate_figsize.html">lgca.plots.estimate_figsize</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.get_cmap.html">lgca.plots.get_cmap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lgca.plots.muller_plot.html">lgca.plots.muller_plot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_ext.html">lgca.square_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_plotting.html">lgca.square_plotting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../full_api.html">API Reference</a><ul>
+  <li><a href="lgca.html">lgca</a><ul>
+  <li><a href="lgca.plots.html">lgca.plots</a><ul>
+      <li>Previous: <a href="lgca.plots.html" title="previous chapter">lgca.plots</a></li>
+      <li>Next: <a href="lgca.plots.PropertyColourMapper.html" title="next chapter">lgca.plots.PropertyColourMapper</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="lgca-plots-identitycolourmapper">
+<h1>lgca.plots.IdentityColourMapper<a class="headerlink" href="#lgca-plots-identitycolourmapper" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="lgca.plots.IdentityColourMapper">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lgca.plots.</span></span><span class="sig-name descname"><span class="pre">IdentityColourMapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">children_nlist</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.plots.IdentityColourMapper" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Maps from the family ID to a matplotlib colour that encodes the family identity.
+Prevents families from sharing a colour with their children, siblings and parent</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.plots.IdentityColourMapper.get_colour">
+<span class="sig-name descname"><span class="pre">get_colour</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fam_ID</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.plots.IdentityColourMapper.get_colour" title="Link to this definition">¶</a></dt>
+<dd><p>Pick a colour for a family, if it has been requested before return the old colour.
+:type fam_ID: 
+:param fam_ID: some hashable identifier for each family
+:returns: 3-tuple of RGB-values or name of a colour</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

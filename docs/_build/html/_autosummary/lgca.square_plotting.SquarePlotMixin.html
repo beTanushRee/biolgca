@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lgca.square_plotting.SquarePlotMixin &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/methods.css?v=9926c3b1" />
+    <script src="../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="lgca.square_plotting" href="lgca.square_plotting.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="../index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../full_api.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="lgca.html">lgca</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="lgca.html#references">References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.get_lgca.html">lgca.get_lgca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base.html">lgca.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.base_extensions.html">lgca.base_extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.cubic_ext.html">lgca.cubic_ext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_base.html">lgca.ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ib_interactions.html">lgca.ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.interactions.html">lgca.interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_1d.html">lgca.lgca_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_3dmoore.html">lgca.lgca_3dmoore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_cubic.html">lgca.lgca_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_hex.html">lgca.lgca_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.lgca_square.html">lgca.lgca_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.list_utils.html">lgca.list_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_1d.html">lgca.ms_1d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_cubic.html">lgca.ms_cubic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_hex.html">lgca.ms_hex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_interactions.html">lgca.ms_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_moore.html">lgca.ms_moore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.ms_square.html">lgca.ms_square</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.multispecies_base.html">lgca.multispecies_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_base.html">lgca.nove_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_base.html">lgca.nove_ib_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_ib_interactions.html">lgca.nove_ib_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.nove_interactions.html">lgca.nove_interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.plots.html">lgca.plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lgca.square_ext.html">lgca.square_ext</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="lgca.square_plotting.html">lgca.square_plotting</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">lgca.square_plotting.SquarePlotMixin</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../full_api.html">API Reference</a><ul>
+  <li><a href="lgca.html">lgca</a><ul>
+  <li><a href="lgca.square_plotting.html">lgca.square_plotting</a><ul>
+      <li>Previous: <a href="lgca.square_plotting.html" title="previous chapter">lgca.square_plotting</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="lgca-square-plotting-squareplotmixin">
+<h1>lgca.square_plotting.SquarePlotMixin<a class="headerlink" href="#lgca-square-plotting-squareplotmixin" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="lgca.square_plotting.SquarePlotMixin">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lgca.square_plotting.</span></span><span class="sig-name descname"><span class="pre">SquarePlotMixin</span></span><a class="headerlink" href="#lgca.square_plotting.SquarePlotMixin" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Plotting helpers for square lattice LGCAs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.square_plotting.SquarePlotMixin.plot_density">
+<span class="sig-name descname"><span class="pre">plot_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight_layout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'viridis'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cbarlabel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Particle</span> <span class="pre">number</span> <span class="pre">$n$'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.square_plotting.SquarePlotMixin.plot_density" title="Link to this definition">¶</a></dt>
+<dd><p>Plot particle density in the lattice. A color bar on the right side shows the color coding of density values.
+Empty nodes are white.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>cbar</strong><span class="classifier">bool, default=True</span></dt><dd><p>Whether to draw a colorbar for the plot on an extra axis to the right.</p>
+</dd>
+<dt><strong>cbarlabel</strong><span class="classifier">str, default=’Particle number $n$’</span></dt><dd><p>Label of the colorbar.</p>
+</dd>
+<dt><strong>channels</strong><span class="classifier">slice</span></dt><dd><p>Indices of the velocity/resting channels that should be considered for the density calculation if <cite>density</cite>
+is None.</p>
+</dd>
+<dt><strong>cmap</strong><span class="classifier">str or <code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.colors.Colormap</span></code>, default=’viridis’</span></dt><dd><p>Color map for the density values. Used to construct a discretized version of the colormap.</p>
+</dd>
+<dt><strong>colorbarwidth</strong><span class="classifier">float</span></dt><dd><p>Width of the additional axis for the color bar, passed to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">mpl_toolkits.axes_grid1.axes_divider.AxesDivider.append_axes()</span></code>.</p>
+</dd>
+<dt><strong>density</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>, optional</span></dt><dd><p>Particle density values for a lattice to plot. If set to None and a simulation has been performed
+before, the result of the simulation is plotted. Dimensions: <code class="docutils literal notranslate"><span class="pre">self.dims</span></code>.</p>
+</dd>
+<dt><strong>edgecolor</strong><span class="classifier">{<code class="xref py py-mod docutils literal notranslate"><span class="pre">matplotlib</span></code> color, ‘None’, ‘auto’}, default ‘None’</span></dt><dd><p>Color of the polygon edges for the lattice nodes.</p>
+</dd>
+<dt><strong>figindex</strong><span class="classifier">int or str, optional</span></dt><dd><p>An identifier for the figure (passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">matplotlib.pyplot.figure()</span></code>). If it is a string, the
+figure label and the window title is set to this value.</p>
+</dd>
+<dt><strong>figsize</strong><span class="classifier">tuple of int or tuple of float with 2 elements, default=(8,8)</span></dt><dd><p>Desired figure size in inches <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+</dd>
+<dt><strong>tight_layout</strong><span class="classifier">bool, default=True</span></dt><dd><p>If <code class="xref py py-meth docutils literal notranslate"><span class="pre">matplotlib.figure.Figure.tight_layout()</span></code> is called for padding between and around subplots.</p>
+</dd>
+<dt><strong>vmax</strong><span class="classifier">int, optional</span></dt><dd><p>Maximum density value for the color scaling. The minimum value is zero. All density values higher than
+<cite>vmax</cite> are drawn in the color at the end of the color bar. If None, <cite>vmax</cite> is set to the number of channels
+<code class="docutils literal notranslate"><span class="pre">self.K</span></code>.</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Arguments to be passed on to <a class="reference internal" href="#lgca.square_plotting.SquarePlotMixin.setup_figure" title="lgca.square_plotting.SquarePlotMixin.setup_figure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setup_figure()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.image.AxesImage</span></code></dt><dd><p>Density plot over time.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.square_plotting.SquarePlotMixin.setup_figure" title="lgca.square_plotting.SquarePlotMixin.setup_figure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup_figure</span></code></a></dt><dd><p>Manage basic layout.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lgca.square_plotting.SquarePlotMixin.setup_figure">
+<span class="sig-name descname"><span class="pre">setup_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figindex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(8,</span> <span class="pre">8)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight_layout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lgca.square_plotting.SquarePlotMixin.setup_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Create a <code class="xref py py-mod docutils literal notranslate"><span class="pre">matplotlib</span></code> figure and manage basic layout.</p>
+<p>Used by the class’ plotting functions.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>figindex</strong><span class="classifier">int or str, optional</span></dt><dd><p>An identifier for the figure (passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">matplotlib.pyplot.figure()</span></code>). If it is a string, the
+figure label and the window title is set to this value.</p>
+</dd>
+<dt><strong>figsize</strong><span class="classifier">tuple of int or tuple of float with 2 elements, default=(8,8)</span></dt><dd><p>Desired figure size in inches <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+</dd>
+<dt><strong>tight_layout</strong><span class="classifier">bool, default=True</span></dt><dd><p>If <code class="xref py py-meth docutils literal notranslate"><span class="pre">matplotlib.figure.Figure.tight_layout()</span></code> is called for padding between and around subplots.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>fig</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></span></dt><dd><p>New customized figure.</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></span></dt><dd><p>Drawing axis associated with <cite>fig</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#lgca.square_plotting.SquarePlotMixin.plot_density" title="lgca.square_plotting.SquarePlotMixin.plot_density"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_density</span></code></a></dt><dd><p>Plot particle density over time.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_flux</span></code></dt><dd><p>Plot flux over time.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

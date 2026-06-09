@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Built-in interactions &#8212; biolgca 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/css/methods.css?v=9926c3b1" />
+    <script src="_static/documentation_options.js?v=2709fde1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Planned documentation topics" href="planned_topics.html" />
+    <link rel="prev" title="Lattice geometries" href="lattice_geometries.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html">
+              <img class="logo" src="_static/biolgca_v2.png" alt="Logo of biolgca"/>
+            </a></p>
+<h1 class="logo"><a href="index.html">biolgca</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="user_guide.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="lgca_types.html">Types of LGCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="factory_reference.html">Factory reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lattice_geometries.html">Lattice geometries</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Built-in interactions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#supported-names-by-family">Supported names by family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#classical-lgca">Classical LGCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#identity-based-lgca">Identity-based LGCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lgca-without-volume-exclusion">LGCA without volume exclusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#identity-based-lgca-without-volume-exclusion">Identity-based LGCA without volume exclusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-species-lgca">Multi-species LGCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#custom-interactions">Custom interactions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="planned_topics.html">Planned documentation topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="full_api.html">API Reference</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="user_guide.html">User Guide</a><ul>
+      <li>Previous: <a href="lattice_geometries.html" title="previous chapter">Lattice geometries</a></li>
+      <li>Next: <a href="planned_topics.html" title="next chapter">Planned documentation topics</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="built-in-interactions">
+<span id="interaction-chapter"></span><h1>Built-in interactions<a class="headerlink" href="#built-in-interactions" title="Link to this heading">¶</a></h1>
+<p>Interactions define the local update applied before propagation. Built-in
+interactions are selected with the <code class="docutils literal notranslate"><span class="pre">interaction</span></code> keyword when constructing a
+simulator with <a class="reference internal" href="_autosummary/lgca.get_lgca.html#lgca.get_lgca" title="lgca.get_lgca"><code class="xref py py-func docutils literal notranslate"><span class="pre">lgca.get_lgca()</span></code></a>. The valid names depend on the selected
+model family.</p>
+<section id="supported-names-by-family">
+<h2>Supported names by family<a class="headerlink" href="#supported-names-by-family" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model family</p></th>
+<th class="head"><p>Interaction names</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Classical LGCA with volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">go_and_grow</span></code>, <code class="docutils literal notranslate"><span class="pre">go_or_grow</span></code>, <code class="docutils literal notranslate"><span class="pre">alignment</span></code>, <code class="docutils literal notranslate"><span class="pre">aggregation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">random_walk</span></code>, <code class="docutils literal notranslate"><span class="pre">persistent_motion</span></code>, <code class="docutils literal notranslate"><span class="pre">birthdeath</span></code>,
+<code class="docutils literal notranslate"><span class="pre">excitable_medium</span></code> (2D/3D), <code class="docutils literal notranslate"><span class="pre">nematic</span></code> (2D/3D), <code class="docutils literal notranslate"><span class="pre">chemotaxis</span></code>
+(2D/3D), <code class="docutils literal notranslate"><span class="pre">contact_guidance</span></code> (2D), <code class="docutils literal notranslate"><span class="pre">only_propagation</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Identity-based LGCA with volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">go_or_grow</span></code>, <code class="docutils literal notranslate"><span class="pre">go_and_grow</span></code>, <code class="docutils literal notranslate"><span class="pre">random_walk</span></code>, <code class="docutils literal notranslate"><span class="pre">birth</span></code>,
+<code class="docutils literal notranslate"><span class="pre">birthdeath</span></code>, <code class="docutils literal notranslate"><span class="pre">birthdeath_discrete</span></code>, <code class="docutils literal notranslate"><span class="pre">go_and_grow_mutations</span></code>
+(most geometries), <code class="docutils literal notranslate"><span class="pre">only_propagation</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Classical LGCA without volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dd_alignment</span></code>, <code class="docutils literal notranslate"><span class="pre">di_alignment</span></code>, <code class="docutils literal notranslate"><span class="pre">go_or_grow</span></code>, <code class="docutils literal notranslate"><span class="pre">go_or_rest</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Identity-based LGCA without volume exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">go_or_grow</span></code>, <code class="docutils literal notranslate"><span class="pre">go_or_grow_kappa</span></code>, <code class="docutils literal notranslate"><span class="pre">go_or_grow_glioblastoma</span></code>,
+<code class="docutils literal notranslate"><span class="pre">birth</span></code>, <code class="docutils literal notranslate"><span class="pre">birthdeath</span></code>, <code class="docutils literal notranslate"><span class="pre">birthdeath_cancerdfe</span></code>,
+<code class="docutils literal notranslate"><span class="pre">random_walk</span></code>, <code class="docutils literal notranslate"><span class="pre">randomwalk</span></code>, <code class="docutils literal notranslate"><span class="pre">steric_evolution</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Multi-species LGCA</p></td>
+<td><p>Classical interaction names plus <code class="docutils literal notranslate"><span class="pre">excitable_medium_ms</span></code> for
+volume-exclusion multi-species models</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code class="docutils literal notranslate"><span class="pre">lgca.print_interactions()</span></code> on an initialized simulator to inspect the
+exact list for that class.</p>
+</section>
+<section id="classical-lgca">
+<h2>Classical LGCA<a class="headerlink" href="#classical-lgca" title="Link to this heading">¶</a></h2>
+<p>Interaction functions and helper functions for classical LGCA with volume exclusion.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">aggregation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bias movement towards higher cell density.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Strength of the bias toward higher density regions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">alignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Align moving cells with their neighbours.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Alignment strength with neighbouring velocities.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">birth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Perform a simple birth step followed by a random walk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>r_b</strong><span class="classifier">float</span></dt><dd><p>Birth probability per empty channel; effective
+probability is <code class="docutils literal notranslate"><span class="pre">r_b</span> <span class="pre">*</span> <span class="pre">n</span> <span class="pre">/</span> <span class="pre">lgca.K</span></code> for local density <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">birthdeath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Perform a birth–death step followed by a random walk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>r_b</strong><span class="classifier">float</span></dt><dd><p>Birth probability per empty channel.</p>
+</dd>
+<dt><strong>r_d</strong><span class="classifier">float</span></dt><dd><p>Death probability per occupied channel.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">chemotaxis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Rearrange nodes in response to an external gradient.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Strength of the bias toward the gradient.</p>
+</dd>
+<dt><strong>gradient_field</strong><span class="classifier">numpy.ndarray</span></dt><dd><p>External gradient field influencing motion.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">contact_guidance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Align cells with a predefined guiding axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Alignment strength toward the guiding axis.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">disarrange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Shuffle a in-place along the given axis.</p>
+<p>Apply numpy.random.shuffle to the given axis of a. Each one-dimensional
+slice is shuffled independently.</p>
+<p>THIS IS A LEGACY FUNCTION, USE THE RANDOM WALK FUNCTION INSTEAD FOR A MORE EFFICIENT IMPLEMENTATION!</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>a</strong><span class="classifier">numpy.ndarray</span></dt><dd><p>The array to shuffle</p>
+</dd>
+<dt><strong>axis</strong><span class="classifier">int, optional, default: -1</span></dt><dd><p>Along which axis to shuffle <cite>a</cite>. The default is -1, which implies the
+last axis.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">excitable_medium</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Simulate an excitable medium following Barkley’s model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>alpha</strong><span class="classifier">float</span></dt><dd><p>Controls the excitability of the medium.</p>
+</dd>
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Interaction coefficient between species.</p>
+</dd>
+<dt><strong>N</strong><span class="classifier">int</span></dt><dd><p>Number of sub-steps performed in each interaction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Perform the go-or-grow switching interaction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>r_b</strong><span class="classifier">float # This parameter is not used in the provided snippet for go_or_grow, but kept for consistency if it</span></dt><dd></dd>
+<dt><strong>was intended.</strong></dt><dd><p>Birth probability for resting cells.</p>
+</dd>
+<dt><strong>r_d</strong><span class="classifier">float # This parameter is not used in the provided snippet for go_or_grow</span></dt><dd><p>Death probability for both states.</p>
+</dd>
+<dt><strong>beta</strong><span class="classifier">float # Renamed from kappa in some contexts, this is the sensitivity for switching</span></dt><dd><p>Steepness of the switching function / sensitivity to entropy change.</p>
+</dd>
+<dt><strong>theta</strong><span class="classifier">float # This parameter is not used here, tanh_switch is not directly called for entropy part</span></dt><dd><p>Threshold density for switching.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.
+This version attempts to use the entropy-based switching logic.
+Assumes lgca.velocitychannels and lgca.restchannels are defined.
+Uses a placeholder <cite>_s_binom_entropy_like</cite> for the undefined <cite>s_binom</cite>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_rest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Switch cells between moving and resting states based on local density.
+Uses tanh_switch function. Assumes lgca.nodes is (K, dims…).
+No birth or death in this version.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">nematic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Implement nematic alignment of neighbouring cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Strength of nematic alignment.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">only_propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Placeholder interaction that performs no rearrangement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place but remains unchanged. This
+interaction does not use <code class="docutils literal notranslate"><span class="pre">lgca.interaction_params</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">persistent_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Rearrange nodes to implement persistent motion.
+Vectorized implementation.
+See also: <cite>alignment</cite>. This is a special case of alignment where the interaction radius is 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Strength of alignment with the previous velocity direction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">random_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Apply a random walk to all nodes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place. This interaction does not use
+<code class="docutils literal notranslate"><span class="pre">lgca.interaction_params</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.interactions.</span></span><span class="sig-name descname"><span class="pre">wetting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Model wetting dynamics on an adhesive surface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA</span></dt><dd><p>Lattice gas cellular automaton instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>r_b</strong><span class="classifier">float</span></dt><dd><p>Birth probability used inside the spheroid region.</p>
+</dd>
+<dt><strong>rho_0</strong><span class="classifier">float</span></dt><dd><p>Homeostatic density determining the pressure gradient.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float</span></dt><dd><p>ECM degradation rate.</p>
+</dd>
+<dt><strong>beta</strong><span class="classifier">float</span></dt><dd><p>Adhesion strength weighting flux alignment.</p>
+</dd>
+<dt><strong>gamma</strong><span class="classifier">float</span></dt><dd><p>Strength of the pressure gradient term.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgca</span></code> object is modified in place.</p>
+</dd></dl>
+
+</section>
+<section id="identity-based-lgca">
+<h2>Identity-based LGCA<a class="headerlink" href="#identity-based-lgca" title="Link to this heading">¶</a></h2>
+<p>Interaction functions and helper functions for identity-based LGCA with volume exclusion.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">birth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Create daughter cells according to individual proliferation rates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">BaseLGCA</span></dt><dd><p>LGCA object to update.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> and <code class="docutils literal notranslate"><span class="pre">lgca.props['r_b']</span></code> are changed in place.  The
+proliferation rate of each daughter cell is drawn from
+<a class="reference internal" href="_autosummary/lgca.ib_interactions.trunc_gauss.html#lgca.ib_interactions.trunc_gauss" title="lgca.ib_interactions.trunc_gauss"><code class="xref py py-func docutils literal notranslate"><span class="pre">trunc_gauss()</span></code></a> with limits <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">interaction_params['a_max']</span></code>
+and width <code class="docutils literal notranslate"><span class="pre">interaction_params['std']</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">birthdeath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Birth-death dynamics with mutating proliferation rates.</p>
+<p>Cells die with probability <code class="docutils literal notranslate"><span class="pre">interaction_params['r_d']</span></code>. Surviving cells
+proliferate according to their individual <code class="docutils literal notranslate"><span class="pre">r_b</span></code>. The proliferation rate
+of newborns is drawn from <a class="reference internal" href="_autosummary/lgca.ib_interactions.trunc_gauss.html#lgca.ib_interactions.trunc_gauss" title="lgca.ib_interactions.trunc_gauss"><code class="xref py py-func docutils literal notranslate"><span class="pre">trunc_gauss()</span></code></a>. If
+<code class="docutils literal notranslate"><span class="pre">interaction_params['track_inheritance']</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> the family index of
+the mother cell is copied to the daughter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">BaseLGCA</span></dt><dd><p>LGCA object being modified.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca</span></code> and its property lists are altered in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">birthdeath_discrete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Birth-death process with discrete proliferation-rate mutations.</p>
+<p>Offspring may mutate their <code class="docutils literal notranslate"><span class="pre">r_b</span></code> by <code class="docutils literal notranslate"><span class="pre">pm</span> <span class="pre">interaction_params['drb']</span></code>
+with probability <code class="docutils literal notranslate"><span class="pre">interaction_params['pmut']</span></code> while values are capped
+by <code class="docutils literal notranslate"><span class="pre">interaction_params['a_max']</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">BaseLGCA</span></dt><dd><p>LGCA object being updated.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Operates in place on <code class="docutils literal notranslate"><span class="pre">lgca</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">go_and_grow_mutations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Birth-death dynamics with explicit family tracking and mutations.</p>
+<p>Cells die with probability <code class="docutils literal notranslate"><span class="pre">interaction_params['r_d']</span></code>. Proliferation
+rates are either constant or family dependent depending on
+<code class="docutils literal notranslate"><span class="pre">interaction_params['effect']</span></code> (<code class="docutils literal notranslate"><span class="pre">'passenger_mutation'</span></code> or
+<code class="docutils literal notranslate"><span class="pre">'driver_mutation'</span></code>). With probability <code class="docutils literal notranslate"><span class="pre">interaction_params['r_m']</span></code> a
+dividing cell founds a new family. In the driver case the new family’s
+<code class="docutils literal notranslate"><span class="pre">r_b</span></code> is multiplied by <code class="docutils literal notranslate"><span class="pre">interaction_params['fitness_increase']</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">BaseLGCA</span></dt><dd><p>LGCA instance that will be updated.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The LGCA object and its property lists are modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Implement the go-or-grow interaction scheme.</p>
+<p>Cells stochastically switch between moving and resting states based on the
+local density and their parameters <code class="docutils literal notranslate"><span class="pre">kappa</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code>. Resting cells
+can proliferate with probability <code class="docutils literal notranslate"><span class="pre">interaction_params['r_b']</span></code>. The
+parameters <code class="docutils literal notranslate"><span class="pre">kappa_std</span></code> and <code class="docutils literal notranslate"><span class="pre">theta_std</span></code> determine the variance of
+these traits inherited by daughter cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">BaseLGCA</span></dt><dd><p>LGCA object to operate on.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The LGCA is updated in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">random_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Shuffle particles between channels to mimic diffusion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">BaseLGCA</span></dt><dd><p>LGCA object whose <code class="docutils literal notranslate"><span class="pre">nodes</span></code> array will be permuted.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca</span></code> is modified in place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ib_interactions.</span></span><span class="sig-name descname"><span class="pre">trunc_gauss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Draw samples from a truncated normal distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lower</strong><span class="classifier">float</span></dt><dd><p>Lower truncation limit.</p>
+</dd>
+<dt><strong>upper</strong><span class="classifier">float</span></dt><dd><p>Upper truncation limit.</p>
+</dd>
+<dt><strong>mu</strong><span class="classifier">float</span></dt><dd><p>Mean of the underlying distribution.</p>
+</dd>
+<dt><strong>sigma</strong><span class="classifier">float, default=0.1</span></dt><dd><p>Standard deviation of the distribution.</p>
+</dd>
+<dt><strong>size</strong><span class="classifier">int, default=1</span></dt><dd><p>Number of samples to draw.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float or <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">float</span></code> if <code class="docutils literal notranslate"><span class="pre">size</span></code> equals <code class="docutils literal notranslate"><span class="pre">1</span></code> or an array of samples otherwise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="lgca-without-volume-exclusion">
+<h2>LGCA without volume exclusion<a class="headerlink" href="#lgca-without-volume-exclusion" title="Link to this heading">¶</a></h2>
+<p>Interaction functions and helper functions for LGCA without volume exclusion.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_interactions.</span></span><span class="sig-name descname"><span class="pre">dd_alignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Density dependent alignment of particle directions.</p>
+<p>The local director field is obtained from the flux of all neighboring nodes
+(including the central node if <code class="docutils literal notranslate"><span class="pre">nb_include_center</span></code> is set).  Particles in
+each occupied node are then reoriented according to
+<code class="docutils literal notranslate"><span class="pre">exp(beta</span> <span class="pre">*</span> <span class="pre">dot(g,</span> <span class="pre">c_i))</span></code> where <code class="docutils literal notranslate"><span class="pre">g</span></code> is the director field and <code class="docutils literal notranslate"><span class="pre">c_i</span></code> are
+the velocity vectors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA_1D, LGCA_Square, LGCA_Hex, or LGCA_Cubic</span></dt><dd><p>LGCA instance that the interaction is applied to. The lattice may be
+one-, two-, or three-dimensional. Requires the
+<code class="docutils literal notranslate"><span class="pre">beta</span></code> and <code class="docutils literal notranslate"><span class="pre">nb_include_center</span></code> entries in
+<code class="docutils literal notranslate"><span class="pre">lgca.interaction_params</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> is replaced by the sampled configuration.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_interactions.</span></span><span class="sig-name descname"><span class="pre">di_alignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Density independent alignment of particle directions.</p>
+<p>Similar to <a class="reference internal" href="_autosummary/lgca.nove_interactions.dd_alignment.html#lgca.nove_interactions.dd_alignment" title="lgca.nove_interactions.dd_alignment"><code class="xref py py-func docutils literal notranslate"><span class="pre">dd_alignment()</span></code></a>, but the director field is
+normalized by the number of neighbors so that the reorientation
+does not depend on local density.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA_1D, LGCA_Square, LGCA_Hex, or LGCA_Cubic</span></dt><dd><p>LGCA instance that the interaction is applied to. The lattice may be
+one-, two-, or three-dimensional. Requires the
+<code class="docutils literal notranslate"><span class="pre">beta</span></code> and <code class="docutils literal notranslate"><span class="pre">nb_include_center</span></code> entries in
+<code class="docutils literal notranslate"><span class="pre">lgca.interaction_params</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> is replaced by the sampled configuration.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Interaction step of the go-or-grow model without volume exclusion.</p>
+<p>Cells switch between moving and resting states depending on the local
+density.  Resting cells may proliferate and both phenotypes can die.  After
+the switch and birth/death events, moving cells are reoriented uniformly
+among the velocity channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA_1D, LGCA_Square, LGCA_Hex, or LGCA_Cubic</span></dt><dd><p>LGCA instance that the interaction is applied to. The lattice may be
+one-, two-, or three-dimensional. The following keys in
+<code class="docutils literal notranslate"><span class="pre">lgca.interaction_params</span></code> are used: <code class="docutils literal notranslate"><span class="pre">kappa</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">r_b</span></code> and
+<code class="docutils literal notranslate"><span class="pre">r_d</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> is overwritten with the updated node configuration.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_rest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Simplified go-or-grow interaction without birth and death.</p>
+<p>Only the switching between moving and resting states and the
+reorientation of moving cells are performed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA_1D, LGCA_Square, LGCA_Hex, or LGCA_Cubic</span></dt><dd><p>LGCA instance that the interaction is applied to. The lattice may be
+one-, two-, or three-dimensional. Uses the <code class="docutils literal notranslate"><span class="pre">kappa</span></code> and
+<code class="docutils literal notranslate"><span class="pre">theta</span></code> values from <code class="docutils literal notranslate"><span class="pre">lgca.interaction_params</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> is overwritten with the updated node configuration.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_interactions.</span></span><span class="sig-name descname"><span class="pre">random_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Perform a random walk rearrangement on the lattice.</p>
+<p>All particles of every occupied lattice site are redistributed
+uniformly over the velocity channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">LGCA_1D, LGCA_Square, LGCA_Hex, or LGCA_Cubic</span></dt><dd><p>LGCA instance that the interaction is applied to. The lattice may be
+one-, two-, or three-dimensional.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> is overwritten with the new lattice configuration.
+No other attributes are updated.</p>
+</dd></dl>
+
+</section>
+<section id="identity-based-lgca-without-volume-exclusion">
+<h2>Identity-based LGCA without volume exclusion<a class="headerlink" href="#identity-based-lgca-without-volume-exclusion" title="Link to this heading">¶</a></h2>
+<p>Interaction functions and helper functions for identity-based LGCA without volume exclusion.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">birth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Logistic birth process with inheritable proliferation rates.</p>
+<p>Each cell divides with probability <code class="docutils literal notranslate"><span class="pre">r_b</span></code> scaled by the available capacity.
+The proliferation rate of each daughter cell is drawn from a truncated
+Gaussian distribution centred at the mother’s rate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">birthdeath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Birth and death step with heterogenous proliferation rates.</p>
+<p>Cells divide according to their individual birth rate and the available
+capacity, while every cell dies with probability <code class="docutils literal notranslate"><span class="pre">r_d</span></code>. The proliferation
+rate of each daughter cell is drawn from a truncated Gaussian distribution
+around the mother’s rate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">birthdeath_cancerdfe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Birth–death step with driver and passenger mutations.</p>
+<p>Proliferation follows a logistic law and death occurs with probability
+<code class="docutils literal notranslate"><span class="pre">r_d</span></code>. Daughter cells inherit the mother’s birth rate plus a deviation
+drawn from exponential distributions representing driver (beneficial) or
+passenger (deleterious) mutations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">evo_steric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Birth–death dynamics with mutations and steric movement.</p>
+<p>Cells proliferate with their individual birth rates following a logistic
+growth law limited by <code class="docutils literal notranslate"><span class="pre">capacity</span></code> and die with probability <code class="docutils literal notranslate"><span class="pre">r_d</span></code>. During
+proliferation mutations may occur which modify the proliferation rate. After
+the birth–death step cells redistribute among velocity channels according to
+steric interactions controlled by <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Evolutionary <code class="docutils literal notranslate"><span class="pre">go-or-grow</span></code> interaction.</p>
+<p>Cells stochastically switch between a migratory and a resting phenotype
+according to a sigmoidal function of the local density (<code class="docutils literal notranslate"><span class="pre">tanh_switch</span></code>) with
+individual parameters <code class="docutils literal notranslate"><span class="pre">kappa</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code>. Resting cells proliferate with
+a constant rate <code class="docutils literal notranslate"><span class="pre">r_b</span></code> and all cells die with rate <code class="docutils literal notranslate"><span class="pre">r_d</span></code>. Offspring inherit
+the mother’s switching parameters with Gaussian noise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow_glioblastoma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Clone-level go-or-grow dynamics for glioblastoma evolution.</p>
+<p>Cells switch between migratory and resting phenotypes according to the local
+neighbourhood density. Resting cells proliferate with a birth rate stored on
+their family, and driver mutations found new families with increased birth
+rate and inherited switch sensitivity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow_kappa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">Go-or-grow</span></code> interaction using neighbourhood density.</p>
+<p>Phenotype switching is determined by the average density in the Moore
+neighbourhood rather than only the local density. Only the slope parameter
+<code class="docutils literal notranslate"><span class="pre">kappa</span></code> evolves, whereas the threshold <code class="docutils literal notranslate"><span class="pre">theta</span></code> is fixed globally.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">go_or_grow_kappa_chemo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">Go-or-grow</span></code> interaction with chemotactic movement.</p>
+<p>Switching dynamics are identical to <a class="reference internal" href="_autosummary/lgca.nove_ib_interactions.go_or_grow_kappa.html#lgca.nove_ib_interactions.go_or_grow_kappa" title="lgca.nove_ib_interactions.go_or_grow_kappa"><code class="xref py py-func docutils literal notranslate"><span class="pre">go_or_grow_kappa()</span></code></a>, but migrating
+cells move preferentially along the density gradient according to a Boltzmann
+weight with parameter <code class="docutils literal notranslate"><span class="pre">beta</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that will be modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">random_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Move cells by uniformly redistributing them among velocity channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lgca</strong><span class="classifier">object</span></dt><dd><p>Lattice-gas cellular automaton that is modified in-place.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">tanh_switch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rho</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sigmoidal switching function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>rho</strong><span class="classifier">float or numpy.ndarray</span></dt><dd><p>Local (or neighbourhood) density.</p>
+</dd>
+<dt><strong>kappa</strong><span class="classifier">float, optional</span></dt><dd><p>Steepness of the transition. Default is <code class="docutils literal notranslate"><span class="pre">5.0</span></code>.</p>
+</dd>
+<dt><strong>theta</strong><span class="classifier">float, optional</span></dt><dd><p>Density threshold at which the switch probability is <code class="docutils literal notranslate"><span class="pre">0.5</span></code>.
+Default is <code class="docutils literal notranslate"><span class="pre">0.8</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float or numpy.ndarray</dt><dd><p>Switching probability with the same shape as <code class="docutils literal notranslate"><span class="pre">rho</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.nove_ib_interactions.</span></span><span class="sig-name descname"><span class="pre">trunc_gauss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Draw samples from a truncated normal distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lower</strong><span class="classifier">float</span></dt><dd><p>Lower bound of the distribution.</p>
+</dd>
+<dt><strong>upper</strong><span class="classifier">float</span></dt><dd><p>Upper bound of the distribution.</p>
+</dd>
+<dt><strong>mu</strong><span class="classifier">float</span></dt><dd><p>Mean of the underlying normal distribution.</p>
+</dd>
+<dt><strong>sigma</strong><span class="classifier">float, optional</span></dt><dd><p>Standard deviation of the underlying normal distribution. <code class="docutils literal notranslate"><span class="pre">0.1</span></code> by
+default.</p>
+</dd>
+<dt><strong>size</strong><span class="classifier">int, optional</span></dt><dd><p>Number of samples to draw. <code class="docutils literal notranslate"><span class="pre">1</span></code> by default.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float or numpy.ndarray</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">size</span></code> equals <code class="docutils literal notranslate"><span class="pre">1</span></code> a single float is returned, otherwise an array
+of shape <code class="docutils literal notranslate"><span class="pre">(size,)</span></code> with the drawn samples.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="multi-species-lgca">
+<h2>Multi-species LGCA<a class="headerlink" href="#multi-species-lgca" title="Link to this heading">¶</a></h2>
+<p>Interaction rules for classical multi-species LGCA.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">lgca.ms_interactions.</span></span><span class="sig-name descname"><span class="pre">excitable_medium_ms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lgca</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Excitable medium for two species.</p>
+<p>Species 0 remains in its rest channels while species 1 undergoes a
+birth–death reaction followed by a random walk.</p>
+</dd></dl>
+
+</section>
+<section id="custom-interactions">
+<h2>Custom interactions<a class="headerlink" href="#custom-interactions" title="Link to this heading">¶</a></h2>
+<p>Placeholder. Interaction callables receive the LGCA instance and mutate
+<code class="docutils literal notranslate"><span class="pre">lgca.nodes</span></code> or related state. Detailed guidance for custom interaction
+registration, parameter validation and dynamic-field updates is still planned.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, TUD Dresden University of Technology.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
