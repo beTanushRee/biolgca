@@ -1,0 +1,28 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from lgca import get_lgca
+
+# kappa=4 (go dominates) vs kappa=-4 (grow dominates)
+lgca = get_lgca(
+    interaction='go_or_grow',
+    restchannels=6,
+    kappa=4.0,
+    dims=(50, 50),
+    density=0.0
+)
+
+# Clear nodes, fully occupy center node
+lgca.nodes[...] = 0
+lgca.update_dynamic_fields()
+cx, cy = lgca.lx // 2, lgca.ly // 2
+lgca.nodes[cx, cy, :] = 1
+
+print("Grid shape        :", lgca.nodes.shape)
+print("Velocity channels  :", lgca.velocitychannels)
+print("Rest channels      :", lgca.restchannels)
+print("Total channels (K) :", lgca.K)
+print(f"Center node ({cx},{cy}):", lgca.nodes[cx, cy])
+
+plt.figure(figsize=(6, 6))
+lgca.live_animate_density(interval=50)
+plt.show()

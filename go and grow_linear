@@ -1,0 +1,39 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from lgca import get_lgca
+
+lgca = get_lgca(
+    interaction='go_and_grow',
+    ib=True,
+    geometry='lin',
+    restchannels=6,
+    dims=(100,),
+    density=0.0
+)
+
+# Clear nodes, fill center position across all channels
+lgca.nodes[...] = 0
+lgca.update_dynamic_fields()
+center = lgca.dims[0] // 2
+lgca.nodes[center, :] = 1
+
+print("Geometry          : linear")
+print("Grid shape        :", lgca.nodes.shape)
+print("Velocity channels  :", lgca.velocitychannels)
+print("Rest channels      :", lgca.restchannels)
+print("Total channels (K) :", lgca.K)
+print(f"Center node [{center}]  :", lgca.nodes[center])
+
+# Run and record
+lgca.timeevo(timesteps=200, record=True)
+print("Recorded nodes_t shape:", lgca.nodes_t.shape)
+
+# Plot density space-time
+lgca.plot_density(colorbarwidth=0.2)
+plt.title("Density — Go and Grow (Linear)")
+plt.show()
+
+# Plot birth rate spatial profile
+lgca.plot_prop_spatial(propname='r_b')
+plt.title("Birth rate r_b — Spatial Profile")
+plt.show()

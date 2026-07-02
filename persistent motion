@@ -1,0 +1,24 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from lgca import get_lgca
+
+lgca = get_lgca(
+    interaction='persistent_motion',
+    beta=8,
+    dims=(12, 12),
+    bc='refl',
+    restchannels=0
+)
+
+# Clear all nodes, place single particle at center
+lgca.nodes[...] = 0
+lgca.update_dynamic_fields()
+lgca.nodes[5, 5, 0] = 1
+
+print("Grid shape      :", lgca.nodes.shape)
+print("Velocity channels:", lgca.velocitychannels)
+print("Initial nodes at (5,5):", lgca.nodes[5, 5])
+
+plt.figure(figsize=(6, 6))
+lgca.live_animate_density(interval=100)
+plt.show()

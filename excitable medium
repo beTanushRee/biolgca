@@ -1,0 +1,38 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from lgca import get_lgca
+
+lgca = get_lgca(
+    interaction='excitable_medium',
+    restchannels=20,
+    N=20,
+    bc='refl',
+    dims=(50, 50),
+    density=0.0
+)
+
+# Clear all nodes first
+lgca.nodes[...] = 0
+
+# Left half of lattice: fill all velocity channels representing moving particles
+lgca.nodes[:lgca.lx // 2, :, :lgca.velocitychannels] = 1
+
+# Lower half of lattice: fill all resting channels
+lgca.nodes[:, :lgca.ly // 2, lgca.velocitychannels:] = 1
+
+lgca.update_dynamic_fields()
+
+print("Grid shape         :", lgca.nodes.shape)
+print("Velocity channels   :", lgca.velocitychannels)
+print("Rest channels       :", lgca.restchannels)
+print("Total channels (K)  :", lgca.K)
+print("Left-half moving density  :", lgca.nodes[:lgca.lx//2, :, :lgca.velocitychannels].mean().round(3))
+print("Lower-half resting density:", lgca.nodes[:, :lgca.ly//2, lgca.velocitychannels:].mean().round(3))
+
+plt.figure(figsize=(6, 6))
+lgca.live_animate_density(
+    channels=slice(0, lgca.velocitychannels),
+    vmax=lgca.velocitychannels,
+    interval=50
+)
+plt.show()

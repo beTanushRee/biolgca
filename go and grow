@@ -1,0 +1,26 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from lgca import get_lgca
+
+lgca = get_lgca(
+    interaction='go_and_grow',
+    restchannels=6,
+    dims=(50, 50),
+    density=0.0
+)
+
+# Clear nodes, seed single cell at center in last (resting) channel
+lgca.nodes[...] = 0
+lgca.update_dynamic_fields()
+cx, cy = lgca.lx // 2, lgca.ly // 2
+lgca.nodes[cx, cy, -1] = 1
+
+print("Grid shape        :", lgca.nodes.shape)
+print("Velocity channels  :", lgca.velocitychannels)
+print("Rest channels      :", lgca.restchannels)
+print("Total channels (K) :", lgca.K)
+print(f"Seed at ({cx},{cy})  :", lgca.nodes[cx, cy])
+
+plt.figure(figsize=(6, 6))
+lgca.live_animate_density(interval=50)
+plt.show()
