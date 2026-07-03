@@ -6,7 +6,6 @@ from random import random
 from lgca import get_lgca
 
 def rest_or_align(lgca):
-
     newnodes = np.zeros_like(lgca.nodes)
 
     resting = lgca.nodes[..., lgca.velocitychannels:].sum(-1)
@@ -37,7 +36,7 @@ def rest_or_align(lgca):
     lgca.nodes = newnodes
 lgca = get_lgca(
     dims=(80, 80),
-    density=0.9,         #high density leads to anisotropic ordering (band like structures)
+    density=0.9,          #high density leads to anisotropic ordering (band like structures)
     restchannels=1
 )
 lgca._permutation_cache = {}
@@ -62,6 +61,7 @@ for t in range(1000):
         ax.set_title(f"Timestep {t}")
         plt.pause(0.01)
 plt.show()
+
 #alternate code to run the simulation
 #anim = lgca.live_animate_flux(interval=50)
 #plt.show()
